@@ -1,0 +1,41 @@
+# Gizli API anahtarları (ASLA GitHub'a yüklemeyin)
+.env
+.env.*
+!.env.ornek
+
+# Python önbellek ve sanal ortamlar
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+
+# Node.js ve HyperFrames geçici derleme çıktıları
+node_modules/
+.hyperframes/
+.cache/
+
+# Kullanıcı üretim ve çıktı klasörleri (boş iskelet korunur)
+uretimler/*
+!uretimler/.gitkeep
+nihai-ciktilar/bitmis-videolar/*
+!nihai-ciktilar/bitmis-videolar/.gitkeep
+nihai-ciktilar/bitmis-metinler/*
+!nihai-ciktilar/bitmis-metinler/.gitkeep
+varliklar/*
+!varliklar/README.md
+
+# Büyük medya, render ve geçici dosyalar
+*.mp4
+*.mov
+*.mkv
+*.avi
+*.wav
+*.mp3
+!.agents/skills/media-use/audio/assets/sfx/*.mp3
+*.srt
+*.log
+.DS_Store
+Thumbs.db
+desktop.ini

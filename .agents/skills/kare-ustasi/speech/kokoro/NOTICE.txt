@@ -1,0 +1,4 @@
+Kare Ustası English speech and caption adapters (voice.py and words.py).
+Copyright (c) 2026 Kare Ustası contributors. MIT License; see LICENSE.txt.
+These adapters use the public kokoro-onnx and faster-whisper interfaces.
+Kokoro model weights, speech engines and dependencies retain their upstream licenses.

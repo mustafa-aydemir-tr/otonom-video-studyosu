@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <title>Otonom Video Stüdyosu — Canlı Görsel Cephanelik Galerisi</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: #0B0F17;
+      color: #E2E8F0;
+      display: flex;
+      height: 100vh;
+      overflow: hidden;
+    }
+    #sidebar {
+      width: 360px;
+      background: #0F172A;
+      border-right: 1px solid #1E293B;
+      display: flex;
+      flex-direction: column;
+      flex-shrink: 0;
+    }
+    #sidebar-header {
+      padding: 24px 20px;
+      border-bottom: 1px solid #1E293B;
+      background: #131D31;
+    }
+    #sidebar-header h1 {
+      font-size: 16px;
+      font-weight: 700;
+      color: #F8FAFC;
+      letter-spacing: -0.01em;
+    }
+    #sidebar-header p {
+      font-size: 12px;
+      color: #94A3B8;
+      margin-top: 6px;
+      line-height: 1.4;
+    }
+    #menu-list {
+      flex: 1;
+      overflow-y: auto;
+      padding: 12px 10px;
+    }
+    .menu-cat {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #64748B;
+      margin: 16px 10px 8px 10px;
+    }
+    .menu-item {
+      padding: 12px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      margin-bottom: 4px;
+      transition: all 0.15s ease;
+      border: 1px solid transparent;
+    }
+    .menu-item:hover {
+      background: #1E293B;
+    }
+    .menu-item.active {
+      background: #1E293B;
+      border-color: #3B82F6;
+    }
+    .item-title {
+      font-size: 13px;
+      font-weight: 600;
+      color: #F1F5F9;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .item-badge {
+      font-size: 10px;
+      padding: 2px 6px;
+      border-radius: 4px;
+      background: #2563EB22;
+      color: #60A5FA;
+      font-weight: 600;
+    }
+    .item-desc {
+      font-size: 11px;
+      color: #94A3B8;
+      margin-top: 4px;
+      line-height: 1.3;
+    }
+    #main-stage {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      background: #06090E;
+      position: relative;
+    }
+    #stage-bar {
+      height: 56px;
+      border-bottom: 1px solid #1E293B;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 24px;
+      background: #0B0F17;
+    }
+    #stage-title {
+      font-size: 14px;
+      font-weight: 600;
+      color: #F8FAFC;
+    }
+    #stage-controls {
+      display: flex;
+      gap: 10px;
+    }
+    .btn {
+      padding: 6px 14px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid #334155;
+      background: #1E293B;
+      color: #F8FAFC;
+      transition: background 0.15s ease;
+    }
+    .btn:hover { background: #334155; }
+    .btn-primary { background: #2563EB; border-color: #2563EB; }
+    .btn-primary:hover { background: #1D4ED8; }
+    #viewport-container {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      overflow: hidden;
+      background: #020408;
+    }
+    #preview-frame {
+      border: 1px solid #1E293B;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.7);
+      background: #000;
+      border-radius: 8px;
+      transition: width 0.2s ease, height 0.2s ease;
+    }
+  </style>
+</head>
+<body>
+
+  <div id="sidebar">
+    <div id="sidebar-header">
+      <h1>Görsel Cephanelik Stüdyosu</h1>
+      <p>Kutular yerine videonuza koyabileceğimiz canlı dinamik arayüz ve efektler.</p>
+    </div>
+    
+    <div id="menu-list">
+      <div class="menu-cat">Canlı Arayüz & Sosyal</div>
+      
+      <div class="menu-item active" onclick="loadItem(0)">
+        <div class="item-title">ChatGPT Canlı Yazışma <span class="item-badge">9:16</span></div>
+        <div class="item-desc">Yapay zeka prompt yazar, canlı token akar, karşılaştırma tablosu döker.</div>
+      </div>
+
+      <div class="menu-item" onclick="loadItem(1)">
+        <div class="item-title">Canlı Metin Editörü (Code-Diff) <span class="item-badge">16:9</span></div>
+        <div class="item-desc">Eski zayıf cümle kırmızıyla silinir, yeşille yeni satış cümlesi yazılır.</div>
+      </div>
+
+      <div class="menu-item" onclick="loadItem(2)">
+        <div class="item-title">macOS Terminal Kod Yazımı <span class="item-badge">16:9</span></div>
+        <div class="item-desc">Siyah terminalde yeşil imleç harf harf kod ve komutları çalıştırır.</div>
+      </div>
+
+      <div class="menu-cat">Grafik & Finansal Veri</div>
+
+      <div class="menu-item" onclick="loadItem(3)">
+        <div class="item-title">NYT Finansal Veri Grafiği <span class="item-badge">16:9</span></div>
+        <div class="item-desc">Canlı eksenler, bar + eğri çizgi grafiği ve parlayan tepe değerler.</div>
+      </div>
+
+      <div class="menu-item" onclick="loadItem(4)">
+        <div class="item-title">Canlı Karar Ağacı (Flowchart) <span class="item-badge">16:9</span></div>
+        <div class="item-desc">Dinamik SVG bağlantıları ve imleçle adım adım açılan karar şeması.</div>
+      </div>
+
+      <div class="menu-cat">Kamera & Dönüşüm</div>
+
+      <div class="menu-item" onclick="loadItem(5)">
+        <div class="item-title">Sinematik Kamera Zumu <span class="item-badge">16:9</span></div>
+        <div class="item-desc">Kareye odaklanan derinlikli dramatik kamera akışı ve bulanıklık.</div>
+      </div>
+
+      <div class="menu-item" onclick="loadItem(6)">
+        <div class="item-title">Editoryal Aforizma Kartı <span class="item-badge">16:9</span></div>
+        <div class="item-desc">Ogilvy/Gossage alıntıları için İsviçre tipografili sinematik kart.</div>
+      </div>
+    </div>
+  </div>
+
+  <div id="main-stage">
+    <div id="stage-bar">
+      <div id="stage-title">ChatGPT Canlı Yazışma (chatgpt-exchange)</div>
+      <div id="stage-controls">
+        <button class="btn" onclick="restartAnimation()">Baştan Oynat ↺</button>
+        <button class="btn btn-primary" onclick="openDirect()">Tarayıcıda Tam Ekran Aç ↗</button>
+      </div>
+    </div>
+
+    <div id="viewport-container">
+      <iframe id="preview-frame" src="" width="450" height="800" frameborder="0"></iframe>
+    </div>
+  </div>
+
+  <script>
+    const items = [
+      {
+        title: "ChatGPT Canlı Yazışma (chatgpt-exchange)",
+        url: "uretimler/05-zamanini-satmaktan-kurtul-metin-yazarligi/compositions/chatgpt-exchange.html",
+        w: 450,
+        h: 800,
+        aspect: "9:16"
+      },
+      {
+        title: "Canlı Metin Editörü (code-diff)",
+        url: "uretimler/05-zamanini-satmaktan-kurtul-metin-yazarligi/compositions/code-diff.html",
+        w: 1024,
+        h: 576,
+        aspect: "16:9"
+      },
+      {
+        title: "macOS Terminal Kod Yazımı (code-typing)",
+        url: "uretimler/ortak-motor-ve-varliklar/hyperframes_motion/compositions/code-typing.html",
+        w: 1024,
+        h: 576,
+        aspect: "16:9"
+      },
+      {
+        title: "NYT Finansal Veri Grafiği (data-chart)",
+        url: "uretimler/ortak-motor-ve-varliklar/hyperframes_motion/compositions/data-chart.html",
+        w: 1024,
+        h: 576,
+        aspect: "16:9"
+      },
+      {
+        title: "Canlı Karar Ağacı (flowchart)",
+        url: "uretimler/ortak-motor-ve-varliklar/hyperframes_motion/compositions/flowchart.html",
+        w: 1024,
+        h: 576,
+        aspect: "16:9"
+      },
+      {
+        title: "Sinematik Kamera Zumu (cinematic-zoom)",
+        url: "uretimler/ortak-motor-ve-varliklar/hyperframes_motion/compositions/cinematic-zoom.html",
+        w: 1024,
+        h: 576,
+        aspect: "16:9"
+      },
+      {
+        title: "Editoryal Aforizma Kartı (mk-callout-highlight)",
+        url: "uretimler/ortak-motor-ve-varliklar/hyperframes_motion/compositions/mk-callout-highlight.html",
+        w: 1024,
+        h: 576,
+        aspect: "16:9"
+      }
+    ];
+
+    let currentIdx = 0;
+    const frame = document.getElementById("preview-frame");
+    const titleEl = document.getElementById("stage-title");
+    const menuItems = document.querySelectorAll(".menu-item");
+
+    function loadItem(idx) {
+      currentIdx = idx;
+      menuItems.forEach((el, i) => {
+        el.classList.toggle("active", i === idx);
+      });
+      const it = items[idx];
+      titleEl.innerText = it.title;
+      frame.width = it.w;
+      frame.height = it.h;
+      frame.src = it.url;
+      
+      frame.onload = () => {
+        try {
+          const win = frame.contentWindow;
+          // Loop timeline automatically
+          setTimeout(() => {
+            if (win.__timelines) {
+              const keys = Object.keys(win.__timelines);
+              if (keys.length > 0) {
+                const tl = win.__timelines[keys[0]];
+                tl.repeat(-1);
+                tl.play();
+              }
+            }
+          }, 300);
+        } catch(e) {}
+      };
+    }
+
+    function restartAnimation() {
+      try {
+        const win = frame.contentWindow;
+        if (win.__timelines) {
+          const keys = Object.keys(win.__timelines);
+          if (keys.length > 0) {
+            win.__timelines[keys[0]].restart();
+            return;
+          }
+        }
+      } catch(e) {}
+      frame.src = frame.src;
+    }
+
+    function openDirect() {
+      window.open(items[currentIdx].url, "_blank");
+    }
+
+    // Init
+    loadItem(0);
+  </script>
+</body>
+</html>
