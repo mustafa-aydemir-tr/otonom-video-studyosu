@@ -5,7 +5,7 @@ Senaryo metinlerinde, storyboard'larda veya sahne içi yazılarda yapay zeka kok
 çiğ ezberleri, abartılı satış ifadelerini ve sahte retorik soruları tespit eder.
 
 Kullanım:
-  python kelime_denetle.py <metin_dosyasi.md veya senaryo.json> [--duzelt]
+  python kelime_denetle.py <metin_dosyasi.md veya senaryo.json>
 """
 import argparse
 import os

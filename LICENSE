@@ -19,14 +19,3 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
-
-------------------------------------------------------------------------
-Üçüncü Parti Bileşenler Notu / Third-Party Components Notice
-------------------------------------------------------------------------
-Bu MIT lisansı, bu depodaki özgün prodüksiyon kuralları, şablonlar,
-kılavuzlar ve yerel Python prodüksiyon araçları için geçerlidir.
-`.agents/skills/` ve `araclar/gecisler/` altında yer alan üçüncü parti
-yetenekler, model tanımları ve ses/harita varlıkları kendi özgün
-lisanslarına (Apache 2.0, MIT, OpenRAIL-M, Pixabay Content License,
-Public Domain) tabidir. Ayrıntılar için `CREDITS.md` dosyasına ve ilgili
-alt klasörlerdeki `LICENSE.txt` / `NOTICE.txt` dosyalarına bakınız.

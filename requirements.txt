@@ -1,0 +1,9 @@
+# Otonom Video Stüdyosu v2.1 — Python Bağımlılıkları
+# Kurulum: pip install -r requirements.txt
+# Ardından (frame_lint.py için): playwright install chromium
+numpy>=1.26.0
+Pillow>=10.0.0
+opencv-python>=4.9.0
+requests>=2.31.0
+faster-whisper>=1.0.0
+playwright>=1.45.0

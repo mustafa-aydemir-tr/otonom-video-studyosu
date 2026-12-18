@@ -53,7 +53,7 @@ AXES = {
         "earth-natural", "high-key-white"
     ],
     "motion_personality": [
-        "stepped-low-fps", "smooth-camera", "elastic", "mechanical-linear",
+        "stepped-low-fps", "smooth-camera", "crisp-snap", "mechanical-linear",
         "drawn-on-stroke", "typographic-slam", "liquid-morph", "beat-cut",
         "stamp-impact", "tear-and-reveal"
     ],

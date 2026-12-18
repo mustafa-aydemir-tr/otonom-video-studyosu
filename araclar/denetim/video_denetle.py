@@ -39,14 +39,19 @@ import efekt_profil
 
 
 def video_bilgi_al(video):
-    r = subprocess.run(
-        [
-            "ffprobe", "-v", "error", "-show_entries",
-            "format=duration:stream=width,height,r_frame_rate,codec_type",
-            "-of", "json", video,
-        ],
-        capture_output=True, text=True, encoding="utf-8", errors="replace", check=True,
-    )
+    try:
+        r = subprocess.run(
+            [
+                "ffprobe", "-v", "error", "-show_entries",
+                "format=duration:stream=width,height,r_frame_rate,codec_type",
+                "-of", "json", video,
+            ],
+            capture_output=True, text=True, encoding="utf-8", errors="replace", check=True,
+        )
+    except FileNotFoundError:
+        raise RuntimeError(
+            "ffprobe bulunamadı! Lütfen PowerShell'de 'winget install Gyan.FFmpeg' komutuyla FFmpeg kurun."
+        )
     d = json.loads(r.stdout)
     sure = float(d.get("format", {}).get("duration", 0.0))
     v_stream = next((s for s in d.get("streams", []) if s.get("codec_type") == "video"), {})
@@ -91,7 +96,7 @@ def video_denetle(
 
     # 1. Ses ölçümü
     if bilgi["ses_izi_var"]:
-        ses_res = ses_olc.ses_olc(video_abs, hedef_lufs=hedef_lufs, max_tp=-1.0)
+        ses_res = ses_olc.ses_olc(video_abs, hedef_lufs=hedef_lufs, max_tp=-1.5)
         rapor["ses"] = ses_res
         if ses_res.get("kirpik_ornek_ge_-0.1dBFS", 0) > 0 or ses_res.get("duz_tepe_dizisi_ge3", 0) > 0:
             kritik_hatalar.append(f"Ses clipping tespit edildi ({ses_res['kirpik_ornek_ge_-0.1dBFS']} örnek).")
@@ -99,8 +104,10 @@ def video_denetle(
         if lufs is not None and abs(lufs - hedef_lufs) > 2.5:
             kritik_hatalar.append(f"LUFS hedef dışı: {lufs} LUFS (hedef {hedef_lufs}).")
         tp = ses_res.get("gercek_tepe_dBTP")
-        if tp is not None and tp > -0.5:
-            kritik_hatalar.append(f"True Peak yüksek: {tp} dBTP (> -0.5 dBTP).")
+        if tp is not None and tp > -1.0:
+            kritik_hatalar.append(f"True Peak tavan aşımı: {tp} dBTP (> -1.0 dBTP; hedef <= -1.5 dBTP).")
+        elif tp is not None and tp > -1.5:
+            uyarilar.append(f"True Peak hedef üstü: {tp} dBTP (hedef <= -1.5 dBTP).")
         uyarilar.extend(ses_res.get("uyarilar", []))
     else:
         rapor["ses"] = None
@@ -125,8 +132,16 @@ def video_denetle(
         uyarilar.append(f"Bölgesel yinelenen kare olayı: {kare_res['kayip']['yinelenen']}.")
 
     # 3. Opsiyonel SFX profili
-    if sfx and konusma and os.path.exists(sfx) and os.path.exists(konusma):
-        rapor["efekt_profil"] = efekt_profil.efekt_profili(sfx, konusma, kazanc=sfx_db)
+    if sfx or konusma:
+        if sfx and konusma and os.path.exists(sfx) and os.path.exists(konusma):
+            rapor["efekt_profil"] = efekt_profil.efekt_profili(sfx, konusma, kazanc=sfx_db)
+        else:
+            eksikler = []
+            if not sfx or not os.path.exists(sfx):
+                eksikler.append(f"sfx={sfx}")
+            if not konusma or not os.path.exists(konusma):
+                eksikler.append(f"konusma={konusma}")
+            uyarilar.append(f"SFX profili atlandı — eksik veya bulunamayan dosya: {', '.join(eksikler)}")
 
     # 4. Göz panoları
     if not pano_atla and bilgi["sure_sn"] > 0.2:

@@ -1,16 +1,18 @@
-# Otonom Video Stüdyosu v2 — Adım Adım Kurulum ve Kullanım Kılavuzu
+# Otonom Video Stüdyosu v2.1 — Adım Adım Kurulum ve Kullanım Kılavuzu
 
-> **Amaç:** Tek satır kod yazmadan, tasarım programlarıyla boğuşmadan ve aylık abonelik ücretleri ödemeden; kendi bilgisayarınızda bilgi ve uzmanlığınızı televizyon kalitesinde yatay (`16:9` YouTube) ve dikey (`9:16` Reels/Shorts) videolara dönüştürmek.
+> **Amaç:** Kod yazmadan, tasarım programlarıyla boğuşmadan; kendi bilgisayarınızda yerel render odaklı çalışarak yatay (`16:9` YouTube) ve dikey (`9:16` Reels/Shorts) eğitim videoları üretmek.
 > **Desteklenen Yapay Zeka Arayüzleri:** Google Antigravity, Cursor, Windsurf, Claude Code, VS Code (Cline / Roo Code / Copilot).
+> **Test Edilen Platform:** Windows 10/11 *(macOS/Linux uyumluluğu için `shell=True` kaldırılmış ve sistem fontu otomatik algılaması eklenmiştir).*
 
 ---
 
-## v2 İLE NELER YENİLENDİ?
-- **Mutlak Kutu Yasağı (Zero-Box):** Tekdüze koyu yuvarlak köşeli SaaS/PowerPoint kartları kalıcı olarak yasaklandı; tüm sahneler doğrudan dokulu açık tuval üzerine çizilir.
+## v2.1 İLE NELER YENİLENDİ VE SAĞLAMLAŞTIRILDI?
+- **Mutlak Kutu Yasağı (Zero-Box) & Motor Uyumu:** Tekdüze koyu yuvarlak köşeli SaaS/PowerPoint kartları yasaklandı; `CANLI_EDITOR`, `FINANSAL_GRAFIK` ve `G1_DEV_YAZI` dahil tüm üretici motorlar kutusuz açık tuvalle ve `html.escape()` korumasıyla hizalandı.
+- **Sahte Varsayılan Veriler Temizlendi:** Eksik sahne parametrelerinde artık uydurma rakam basılmaz; motor açık hata vererek durur ve `--render-sonrasi` ile eksik `.mp4` çıktıları kesin `FAIL` sayılır.
 - **İçerikten Doğan Özgün Görsel Dünya (`video-style-director` & `video-style-critic`):** Her video `style_ledger.py` mesafe kontrolü (`>= 0.55`) ile kendi konusundan özgün bir `style-brief.json` türetir; tam üretime geçmeden önce **2 Anahtar Kare** (`frame_lint.py` denetimli) sizin onayınıza sunulur.
-- **17 Uzman Yetenek & YouTube Kapak Stüdyosu:** `video-style-director`, `video-style-critic` ve `16:9 A/B/C + 9:16 Seri` kapak promptları üreten `youtube-thumbnail-generator` eklendi.
-- **7 Yeni Post-Render QA & Ses Hizalama Aracı:** `video_denetle.py`, `kare_denetle.py`, `goz.py`, `ses_olc.py`, `efekt_profil.py`, `kelime_duzelt.py` (5 ms RMS kelime hizalama) ve `kesim_denetim.py` (jump-cut kalite kontrolü).
-- **Nedensellik Köprüsü, Açılış Tutma (3–60 sn) & A-Roll `1.0x` Hız Kilidi:** "Pat diye geçiş" yasaklandı; kamera önü videolar doğal hızında oynatılır.
+- **Tekrarlanabilir Kurulum (`requirements.txt` + `kurulum_kontrol.py`):** Sabitlenen Python bağımlılıkları ve tek komutluk ortam doğrulama aracı eklendi.
+- **7 Post-Render QA & Ses Hizalama Aracı:** `video_denetle.py` (`<= -1.5 dBTP` hedefi, `> -1.0 dBTP` kritik tavan), `kare_denetle.py`, `goz.py`, `ses_olc.py`, `efekt_profil.py`, `kelime_duzelt.py` (5 ms çözünürlüklü ses enerjisi hizalaması) ve `kesim_denetim.py`.
+- **Gizlilik / Telemetri Koruması:** `.env.ornek` içinde `DO_NOT_TRACK=1` ve `HYPERFRAMES_NO_TELEMETRY=1` varsayılan önerisi eklendi.
 
 ---
 
@@ -41,10 +43,15 @@
 ## 2. BU PAKETİ BAŞLATMA ADIMLARI
 
 1. İndirdiğiniz `video-studyo-paketi-v2.zip` dosyasını bilgisayarınızda kolay ulaşacağınız bir klasöre (örneğin `D:\video-studyo-v2` veya `Masaüstü\video-studyo-v2`) çıkartın.
-2. Kullandığınız yapay zeka editöründe **`File -> Open Folder`** (Klasör Aç) menüsünden bu klasörü seçin.
-3. Sohbet ekranına ilk kez şu komutu yazıp gönderin:
-   > *"Çalışma alanındaki kuralları oku ve sistemin çalışması için gereken Python, Playwright veya HyperFrames paketleri eksikse kurulumunu tamamla."*
-4. *(İsteğe Bağlı API Ayarı)* Ücretsiz Pexels/Pixabay stok medya veya ElevenLabs seslendirme anahtarınız varsa `.env.ornek` dosyasının adını `.env` yapıp içine kaydedebilirsiniz.
+2. Klasör içinde PowerShell/terminal açıp Python bağımlılıklarını ve ortam kontrolünü çalıştırın (veya AI editöründen yaptırın):
+   ```powershell
+   pip install -r requirements.txt
+   playwright install chromium
+   python araclar/kurulum_kontrol.py
+   ```
+3. Kullandığınız yapay zeka editöründe **`File -> Open Folder`** (Klasör Aç) menüsünden bu klasörü seçip sohbet ekranına şu komutu gönderin:
+   > *"Çalışma alanındaki kuralları oku ve `araclar/kurulum_kontrol.py` ile ortamın hazır olduğunu doğrula."*
+4. *(İsteğe Bağlı API ve Gizlilik Ayarı)* `.env.ornek` dosyasının adını `.env` yaparak Pexels/Pixabay/ElevenLabs anahtarlarınızı ekleyebilir ve `DO_NOT_TRACK=1` ile telemetriyi kapalı tutabilirsiniz. *(Not: Video render işlemi yereldir; ancak HTML şablonları GSAP/font CDN'i ve seçtiğiniz AI editörü internet/plan kotası gerektirir.)*
 
 ---
 
@@ -92,10 +99,10 @@
 - [ ] **3.** PowerShell'de `winget install Gyan.FFmpeg` komutuyla FFmpeg kuruldu (`ffmpeg -version`).
 - [ ] **4.** Google Antigravity (veya Cursor / Windsurf / VS Code) açıldı.
 - [ ] **5.** `video-studyo-paketi-v2.zip` klasöre çıkartıldı ve **`File -> Open Folder`** ile açıldı.
-- [ ] **6.** Sohbete *"Çalışma alanındaki kuralları oku ve eksik paket varsa tamamla"* yazılıp ilk kurulum tamamlandı.
-- [ ] **7.** *(İsteğe Bağlı)* `.env.ornek` dosyası `.env` yapılarak Pexels/Pixabay veya ElevenLabs API anahtarları eklendi.
+- [ ] **6.** `pip install -r requirements.txt`, `playwright install chromium` ve `python araclar/kurulum_kontrol.py` ile ortam doğrulandı.
+- [ ] **7.** *(İsteğe Bağlı)* `.env.ornek` dosyası `.env` yapılarak API anahtarları ve `DO_NOT_TRACK=1` kaydedildi.
 - [ ] **8.** *(İsteğe Bağlı)* Kendi rozetiniz/müziğiniz `varliklar/` klasörüne, örnek videolar `referanslar/` klasörüne eklendi.
-- [ ] **9.** Uzmanlık metniniz yapıştırıldı; klişe, **nedensellik köprüsü** ve Türkçe TTS fonetik telaffuz kontrolü yapıldı.
-- [ ] **10.** Ses kaydı eklendi; `ses_analiz.py` + `kelime_duzelt.py` ile kelime zamanları 5 ms hassasiyetle kilitlendi.
+- [ ] **9.** Uzmanlık metniniz yapıştırıldı; klişe, anlamsal akış köprüsü ve Türkçe TTS fonetik telaffuz kontrolü yapıldı.
+- [ ] **10.** Ses kaydı eklendi; `ses_analiz.py` + `kelime_duzelt.py` (5 ms çözünürlüklü enerji analizi) ile kelime zamanları hizalandı.
 - [ ] **11.** `video-style-director` ile konuya özgü `style-brief.json` ve `frame_lint.py` onaylı **2 Anahtar Kare** + V4 Storyboard onaylandı.
-- [ ] **12.** Tüm sahneler render edilip `video_denetle.py` ile doğrulandı; `-16.0 LUFS` Master MP4 + `.srt` + kapak promptları teslim alındı!
+- [ ] **12.** Tüm sahneler render edilip `sahne_denetle.py --render-sonrasi` ve `video_denetle.py` ile doğrulandı; `-16.0 LUFS` Master MP4 + `.srt` + kapak promptları teslim alındı!

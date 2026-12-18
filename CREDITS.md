@@ -7,7 +7,7 @@ Bu çalışma alanı paketi, özgün prodüksiyon kuralları ve yerel Python ara
 ## 1. Paket İçerisinde Yer Alan Üçüncü Parti Yetenekler ve Bileşenler
 
 ### HyperFrames (`heygen-com/hyperframes`)
-* **Lisans:** Apache License 2.0
+* **Lisans:** Apache License 2.0 (`https://www.apache.org/licenses/LICENSE-2.0`)
 * **Kapsam (`.agents/skills/`):** `hyperframes`, `hyperframes-cli`, `hyperframes-registry`, `motion-doctrine`, `cut-the-curve`, `seam-craft`, `oversized-cursor`, `captions-overlay`, `media-use`, `style-sampling`, `reverse-any-video` yetenek dosyaları ve referans betikleri.
 * **Not:** Apache License 2.0 bu bileşenlerin kaynak kodları ve dokümantasyonu için geçerlidir. `media-use` yeteneğinin kendi dokümantasyonunda belirtildiği üzere, paket içindeki üçüncü parti ses/medya varlıkları kendi lisanslarına tabidir.
 
@@ -37,7 +37,7 @@ Bu çalışma alanı paketi, özgün prodüksiyon kuralları ve yerel Python ara
 
 ### Edit Motoru (`fornhere/edit-motoru` & `fornhere/cop-adam-short`)
 * **Lisans:** MIT License
-* **Etkisi:** Paketimizdeki `araclar/denetim/` (`goz.py`, `kare_denetle.py`, `video_denetle.py`) ve `araclar/ses/` (`ses_olc.py`, `efekt_profil.py`, `kelime_duzelt.py`, `kesim_denetim.py`) Post-Render QA ve 5 ms RMS ses hizalama araçlarının tasarım yaklaşımında ve ölçüm metriklerinde referans alınmıştır.
+* **Etkisi:** Paketimizdeki `araclar/denetim/` (`goz.py`, `kare_denetle.py`, `video_denetle.py`) ve `araclar/ses/` (`ses_olc.py`, `efekt_profil.py`, `kelime_duzelt.py`, `kesim_denetim.py`) Post-Render QA ve 5 ms çözünürlüklü ses hizalama araçlarının tasarım yaklaşımında ve ölçüm metriklerinde referans alınmıştır.
 
 ---
 
@@ -45,4 +45,4 @@ Bu çalışma alanı paketi, özgün prodüksiyon kuralları ve yerel Python ara
 
 Bu araçlar paketin içine gömülü değildir; kullanıcı tarafından kendi bilgisayarına kurulur veya isteğe bağlı API anahtarıyla kullanılır:
 * **Node.js** (OpenJS Foundation), **Python** (PSF License), **FFmpeg** (LGPL/GPL), **Playwright** (Apache 2.0), **GSAP** (Standard GreenSock License), **Faster-Whisper** (MIT License)
-* **İsteğe Bağlı Medya/Ses Servisleri:** Wikimedia Commons, Pexels API, Pixabay API, ElevenLabs API
+* **İsteğe Bağlı Medya/Ses Servisleri:** Wikimedia Commons, Coverr (`coverr.co/license`), Pexels API, Pixabay API, ElevenLabs API

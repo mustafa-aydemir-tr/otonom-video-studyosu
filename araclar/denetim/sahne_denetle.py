@@ -19,6 +19,7 @@ GÖREVİ:
    - Grafik HTML sahnelerinde zemin açık gri (#F4F6F9) + mikro-grid olmalıdır.
 """
 
+import argparse
 import os
 import sys
 import json
@@ -116,13 +117,13 @@ def denetle_manifest(manifest_path):
             f"{len(archetype_counts)} farklı arketip ({list(archetype_counts.keys())}) kullanılmış! En az 4 farklı motor zorunludur."
         )
 
-    # Tek bir grafik arketipinin toplam grafik sahnelerinin %40'ını aşması yasağı
+    # Tek bir grafik arketipinin toplam grafik sahnelerinin %35'ini aşması yasağı
     if len(graphic_scenes) >= 5:
         for arch, cnt in archetype_counts.items():
             if arch in ("AVATAR_INTRO", "OUTRO", "STOK_VIDEO", "EKRAN_KAYDI"):
                 continue
             ratio = cnt / float(len(graphic_scenes))
-            if ratio > 0.40:
+            if ratio > 0.35:
                 violations.append(
                     f"ŞABLON AŞIMI: '{arch}' motoru grafik sahnelerinin %{int(ratio*100)}'inde ({cnt}/{len(graphic_scenes)}) kullanılmış! "
                     f"Tembel şablon tekrarını önlemek için Kurumsal Hibrit motorlarla çeşitlendirin."
@@ -160,9 +161,9 @@ def denetle_html_ve_kutu_boyutu(proje_dizini, scenes):
         with open(html_path, "r", encoding="utf-8", errors="ignore") as f:
             content = f.read()
 
-        # 1. HTML sözdizimi hatası
-        if ">>" in content:
-            violations.append(f"{fname}: HTML sözdizimi hatası ('>>' karakteri kutuları kaydırıyor).")
+        # 1. HTML sözdizimi hatası ('>><' gibi bozuk etiket birleşimleri)
+        if ">><" in content:
+            violations.append(f"{fname}: HTML sözdizimi hatası ('>><' karakteri etiket yapısını bozuyor).")
 
         # 2. Açık zemin denetimi (body zemini #F4F6F9 veya #FFFFFF olmalı)
         if re.search(r'body\s*\{[^}]*background\s*:\s*#(0[0-9a-fA-F]{5}|1[0-9a-fA-F]{5}|000|111)', content):
@@ -306,7 +307,7 @@ def _olcum_piksel_merkezleme(img_path):
     return True, "OK", metrics
 
 
-def denetle_ekran_merkezleme(proje_dizini, scenes):
+def denetle_ekran_merkezleme(proje_dizini, scenes, zorunlu_mp4=False):
     violations = []
     checked = 0
 
@@ -315,6 +316,8 @@ def denetle_ekran_merkezleme(proje_dizini, scenes):
         for sid in scene_ids:
             mp4_path = os.path.join(proje_dizini, f"{sid}.mp4")
             if not (os.path.exists(mp4_path) and os.path.getsize(mp4_path) > 1000):
+                if zorunlu_mp4:
+                    violations.append(f"{sid}: EKSİK ÇIKTI! '{sid}.mp4' üretilmemiş veya bozuk.")
                 continue
             frame_file = os.path.join(tmpdir, f"{sid}_check.jpg")
             subprocess.run(
@@ -329,7 +332,7 @@ def denetle_ekran_merkezleme(proje_dizini, scenes):
                 violations.append(f"{sid}: {msg}")
 
     if violations:
-        print("❌ [HATA - EKRAN MERKEZLEME DENETİMİ]:")
+        print("❌ [HATA - EKRAN MERKEZLEME VE ÇIKTI DENETİMİ]:")
         for v in violations:
             print(f"   ⚠️  {v}")
         return False
@@ -340,24 +343,25 @@ def denetle_ekran_merkezleme(proje_dizini, scenes):
 
 
 def main():
-    if len(sys.argv) < 2:
-        print("Kullanım: python sahne_denetle.py <proje_dizini_veya_manifest.json>")
-        sys.exit(1)
+    parser = argparse.ArgumentParser(description="Sahne, Kutu Boyutu ve Merkezleme Denetim Kapısı")
+    parser.add_argument("target", help="Proje dizini veya visual_manifest.json yolu")
+    parser.add_argument("--render-sonrasi", action="store_true", help="Tüm sahne MP4 çıktılarının varlığını zorunlu tutar")
+    args = parser.parse_args()
 
-    target = sys.argv[1]
+    target = args.target
     if os.path.isdir(target):
         manifest_path = os.path.join(target, "visual_manifest.json")
         proj_dir = target
     else:
         manifest_path = target
-        proj_dir = os.path.dirname(target)
+        proj_dir = os.path.dirname(os.path.abspath(target))
 
     ok_m, scenes = denetle_manifest(manifest_path)
     ok_h = denetle_html_ve_kutu_boyutu(proj_dir, scenes)
-    ok_f = denetle_ekran_merkezleme(proj_dir, scenes)
+    ok_f = denetle_ekran_merkezleme(proj_dir, scenes, zorunlu_mp4=args.render_sonrasi)
 
     if not (ok_m and ok_h and ok_f):
-        print("\n⛔ [RENDER DURDURULDU]: Yukarıdaki kutu boyutu / merkezleme / tasarım ihlallerini düzeltin!")
+        print("\n⛔ [RENDER DURDURULDU]: Yukarıdaki kutu boyutu / merkezleme / eksik çıktı ihlallerini düzeltin!")
         sys.exit(1)
 
     print("🎉 [SAHNE DENETİMİ TAMAMLANDI]: Üretim onaylandı, render güvenli.")

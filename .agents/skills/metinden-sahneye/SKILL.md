@@ -25,7 +25,7 @@ Bu skill çağrıldığında yapay zeka şu bileşenleri birbiriyle bağlantıl�
 1. **Ana Yönetici Anayasa:** Bu dosya (`.agents\skills\metinden-sahneye\SKILL.md`). Senaryo akışını, süreleri ve montaj kurallarını yönetir.
 2. **Resmi Hareket & Tasarım Motoru:** `.agents\skills\hyperframes\SKILL.md` (ve içindeki `look.md`, `motion.md`, `sound.md`, `presets/`).
 3. **Gelişmiş Hareket, Doktrin ve Denetim Becerileri:**
-   - `swiss-motion`: 12-kolonlu ızgara, makul kutu boyutu (340–580 px, ortalı, üst-alt boşluklu), E-1–E-6 kalıpları (başlık + sarı alt başlık), `uzman_rozeti` ve O-1..O-3 küçük puntolu paragraf yasağı, tek sinyal rengi ve kararlı ease fiziği (`araclar/doktrin/swiss_motion.md`).
+   - `swiss-motion`: 12-kolonlu ızgara, kutusuz organik tuval (`video-style-director` & `video-style-critic`), başlık + alt vurgu hiyerarşisi, `uzman_rozeti`, O-1..O-3 küçük puntolu paragraf yasağı, tek sinyal rengi ve kararlı ease fiziği (`araclar/doktrin/swiss_motion.md`).
    - `kelime-denetle`: Senaryodaki yapay zeka klişelerini ve ucuz satış jargonunu sessizce temizleyen jüri filtresi (`araclar/denetim/kelime_denetle.py`).
    - `telaffuz-duzelt`: Seslendirme öncesi yabancı marka, platform ve teknoloji terimlerini (YouTube, AI, API, LLM, ElevenLabs vb.) TTS için Türkçe fonetik okunuşuna çeviren sözlük motoru (`araclar/denetim/telaffuz_duzelt.py`).
    - `stok-ve-kanit`: Tezi somutlaştıran düşünür portresi, arşiv belgesi veya 1080p atmosferik stok video arayıp Swiss karta kilitleyen motor (`araclar/stok/stok_bul.py`).
@@ -33,7 +33,7 @@ Bu skill çağrıldığında yapay zeka şu bileşenleri birbiriyle bağlantıl�
    - `ses-analiz-motoru`: Ham sesi `-16 LUFS` normalize eden, akıllı jump-cut (`8 ms` crossfade), 30 FPS ses zarfı (`zarf.json`), `faster-whisper` kelime zaman damgaları (`kelimeler.json`) ve harici `.srt` altyazı üreten motor (`araclar/ses/ses_analiz.py`).
    - `sfx-motoru`: 16 prosedürel ses motoru (`tik`, `vurus`, `whoosh`, `fis`, `kut`, `sayac`, `zil`, `pop`, `para`, `kasa`, `karalama`, `cizgi`, `yukselis`, `dusus`, `gum`, `pirilti`, `yagmur`) ve `0.22 sn` öncelik bazlı çakışma önleyici (`araclar/sfx/sfx_uret.py`).
    - `master-miksaj-motoru`: Arka plan müziğinde `0.8–3 kHz` konuşma bandını FFT ile oyan (`konusma_oyugu`), `zarf.json` ile dinamik ducking (`-40.0 LUFS` fısıltı yatağı) uygulayan ve `-16.0 LUFS` EBU R128 master çıktı üreten motor (`araclar/ses/master_miksaj.py` & `araclar/ses/muzik_uret.py`).
-   - `sahne-denetim-ve-kontak`: makul kutu boyutu, merkezleme, üst-alt boşluk, mikro punto ve O-1..O-3 paragraf denetimi yapan ve tüm sahneleri tek bir `_onizleme_sayfasi.png` kontak sayfasında birleştiren mekanik kilit (`araclar/denetim/sahne_denetle.py`).
+   - `sahne-denetim-ve-qa`: Kutu boyutu, merkezleme, üst-alt boşluk ve mikro punto denetimi (`araclar/denetim/sahne_denetle.py --render-sonrasi`), tepe anı geometri kontrolü (`frame_lint.py`) ve post-render zaman panosu (`video_denetle.py` / `goz_acilis.jpg`).
    - `motion-doctrine`: Hollywood kamera sürekliliği, vektör yasası ve boşta sallanma (idle wobble) yasağı.
    - `cut-the-curve`: Hız eşlemeli 5 sinematik geçiş dikişi (zoom-through, waterfall cut, rack-focus) ve kademeli şelale tipografi girişi.
    - `oversized-cursor`: Arayüz, terminal ve kod demolarında izleyicinin gözünü yönlendiren macOS imleç protogonisti.
@@ -90,7 +90,7 @@ Videodaki tüm sahneler yalnızca aşağıdaki 2 türden biri olabilir:
 * **Teknik Standart:**
   - Çözünürlük: **1920x1080** (Landscape, 16:9).
   - Kare Hızı: **30 FPS**.
-  - Renk Paleti: Kurumsal Açık Tema (`#F4F6F9` zemin + mikro-grid, `#0F172A` lacivert / `#FFFFFF` beyaz paneller) ve sahne başına tek sinyal rengi (`#2563EB` Mavi, `#10B981` Zümrüt Yeşili veya `#FFDE43` Sıcak Amber). Asla koyu zemin veya çiğ mor/neon kullanılmaz.
+  - Renk Paleti: Her video için `video-style-director` (`style-brief.json`) tarafından türetilen kutusuz açık/dokulu yüzey ve kontrollü tek sinyal rengi (varsayılan açık çalışma zemini `#F4F6F9` + mikro-grid). Asla yuvarlak köşeli koyu lacivert/siyah SaaS kartı (`#0F172A + border-radius`) veya çiğ mor/neon kullanılmaz.
   - Tipografi: Swiss / Editorial typography (`Segoe UI`, `-apple-system`, `Roboto`).
   - Dil: Doğrudan kusursuz Türkçe tipografi (`lang="tr"`, Latin-ext desteği).
 
@@ -230,7 +230,7 @@ Ses dosyası geldiğinde ilk iş olarak `python araclar\ses\ses_analiz.py <ses_d
 |---|---|---|---|---|---|
 | **0.0 – 5.0** *(5.0s)* | *"Eğer bir şirkette gün boyunca e-postalar yazıyor, raporlar hazırlıyor..."* | 🎥 | Ofiste bilgisayarda hızlıca e-posta/rapor yazan kurumsal çalışan | `s02_a1.mp4` | — |
 | **5.0 – 10.2** *(5.2s)* | *"...sunumlar kurguluyor ve yöneticilerinizi ikna etmeye çalışıyorsanız..."* | 🎥 | Toplantı odasında ekranda sunum yapan kişi | `s02_a2.mp4` | — |
-| **15.3 – 19.8** *(4.5s)* | *"Tek eksik parça, o kelimelerin arkasına kaldıraç koymamış olmanızdır."* | ✏️ E-2 | *(Ben üretiyorum — ortalı makul boyutlu içgörü kartı)* | — | **Kelimelerin Arkasına Kaldıraç** / sarı: *1x Efor ➔ 100x Etki* |
+| **15.3 – 19.8** *(4.5s)* | *"Tek eksik parça, o kelimelerin arkasına kaldıraç koymamış olmanızdır."* | ✏️ G1_DEV_YAZI | *(Kutusuz dokulu açık tuval üzerinde dev editoryal tipografi — Zero-Box)* | — | **Kelimelerin Arkasına Kaldıraç** / alt vurgu: *1x Efor ➔ 100x Etki* |
 
 5. **Toplama Kontrol Listesi:** Storyboard'un sonunda `<proje>/varliklar/` klasörüne bırakılacak `🎥 Klipler`, `🖼️ Görseller` ve `🖥️ Ekran Kayıtları` işaretlenebilir (`- [ ]`) kontrol listesi olarak verilir.
 
@@ -239,7 +239,7 @@ Ses dosyası geldiğinde ilk iş olarak `python araclar\ses\ses_analiz.py <ses_d
 ### Adım 2: HİBRİT MİMARİ PROTOKOLÜ (Katalog Çekirdeği + Özgün Marka Giydirmesi)
 **Zorunlu Kural:** Video sahneleri üretilirken "körlemesine sıfırdan yazma" veya "ham hazır şablon kullanma" hatalarına düşülmez; **HİBRİT MODEL** bağlayıcı kuraldır:
 1. **Katalog Çekirdeği (Ne Zaman Katalog?):** Matematiksel hesaplamalar, yarışan grafikler (`bar-chart-race`), kod farkları (`code-diff`), 3D mock-up (`app-showcase`), WebGPU shader'ları ve sinematik geçişler için tekerlek yeniden icat edilmez; katalogdan çağrılır (`npx hyperframes add <isim>`).
-2. **Özgün Marka Giydirmesi (Zorunlu Aşama):** İndirilen bileşen asla varsayılan yabancı/koyu şablon haliyle bırakılmaz; kurumsal tasarım kimliğine (`#F4F6F9` açık tema, mikro-grid, `#0F172A` lacivert kartlar, mavi/yeşil/kehribar aksanlar, editoryal tipografi, konuşma ritmine tam kilitli GSAP timeline) giydirilir.
+2. **Özgün Marka Giydirmesi (Zorunlu Aşama):** İndirilen bileşen asla varsayılan yabancı/koyu şablon haliyle bırakılmaz; videonun `style-brief.json` görsel dünyasına (kutusuz dokulu açık yüzey, kontrollü sinyal rengi, editoryal tipografi, konuşma ritmine tam kilitli GSAP timeline) giydirilir.
 3. **Sıfırdan Kodlama (Ne Zaman Sıfırdan?):** Yalnızca soru-cevap kartları, konuşmacı diyalog panelleri ve editoryal anlatım sahneleri sıfırdan hafif DOM olarak kodlanır.
 
 #### Otomatik Tetikleme & Eşleştirme Tablosu:
@@ -299,7 +299,7 @@ tl.seek(0);
    ```bash
    npx hyperframes render . -c sahne02.html -o sahne02_motion.mp4
    ```
-2. **Zorunlu Mekanik Denetim & Kontak Sayfası:** Render sonrası mutlaka `python araclar\denetim\sahne_denetle.py <proje_klasoru>` çalıştırılır. Bu komut tüm sahnelerin kutu boyutunu, merkezlemesini ve üst-alt boşluğunu denetler ve tüm sahneleri tek bir **`_onizleme_sayfasi.png`** üzerinde birleştirir.
+2. **Zorunlu Mekanik Denetim & QA:** Render sonrası mutlaka `python araclar\denetim\sahne_denetle.py <proje_klasoru> --render-sonrasi` ve `frame_lint.py` çalıştırılır. Bu kapı tüm sahnelerin merkezlemesini, eksiksiz MP4 üretimini ve kutusuz tuval kurallarını doğrular.
 3. **Otomatik Çakışmasız SFX Üretimi:** `python araclar\sfx\sfx_uret.py --manifest visual_manifest.json sfx_auto.wav` komutuyla 16 prosedürel ses motorundan sahne adımlarına (`zamanlar`) kilitli ve `0.22 sn` çakışma korumalı SFX kanalı üretilir.
 
 ---

@@ -158,7 +158,8 @@ def search_coverr(query, orientation="landscape", max_results=3):
                 "height": 1920 if is_vertical else 1080,
                 "duration": dur,
                 "caption": f"Arşiv Çekimi - {title}",
-                "source": "Coverr (Açık CC0)",
+                "source": "Coverr (Ücretsiz — coverr.co/license)",
+                "license": "Coverr License (coverr.co/license)",
                 "type": "video"
             })
             if len(results) >= max_results:
@@ -230,11 +231,17 @@ def search_wikimedia(query, max_results=3):
             url = ii.get("thumburl") or ii.get("url")
             if url and any(url.lower().endswith(ext) or ext in url.lower() for ext in [".jpg", ".png", ".jpeg"]):
                 clean_title = page.get("title", "").replace("File:", "")
+                extmeta = ii.get("extmetadata", {}) or {}
+                lic_raw = extmeta.get("LicenseShortName", {}).get("value", "Wikimedia Commons")
+                art_raw = extmeta.get("Artist", {}).get("value", "")
+                art_clean = re.sub(r"<[^>]+>", "", str(art_raw)).strip()
                 results.append({
                     "title": clean_title,
                     "url": url,
                     "caption": clean_title,
                     "source": "Wikimedia Commons",
+                    "license": re.sub(r"<[^>]+>", "", str(lic_raw)).strip(),
+                    "artist": art_clean,
                     "type": "image"
                 })
     except Exception as e:

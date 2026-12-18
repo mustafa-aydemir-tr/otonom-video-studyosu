@@ -20,7 +20,7 @@ Bu çalışma alanında yürütülen tüm yatay (16:9 YouTube) ve dikey (9:16 Re
    - Jenerik stok insan videoları (ofiste oturan/el sıkışan rastgele stok insanlar) kullanılmaz; yerine çizgi/illüstrasyon sahneleri, organik kağıt-mürekkep diyagramları veya gerçek arşiv belgeleri kullanılır.
    - A-Roll (kamera önü) videoların oynatma hızıyla (`setpts != 1.0`) **kesinlikle oynanmaz** (yapay kafa sallama ve takılmayı önlemek için daima `1.0x` doğal hızda oynatılır; ses bittiğinde J-cut/L-cut ile sonraki sahneye kesilir).
 3. **Manifest & Tekdüzelik Kilidi:** Render öncesinde `visual_manifest.json` zorunludur; hiçbir görsel kurgu üst üste 2 sahnede tekrar edemez ve tek bir kalıp %35'i aşamaz.
-4. **Kelime-Kilitli Adımlar (`zamanlar/beats`) & Kontak Sayfası:** GSAP çizim adımları `kelimeler.json` içindeki gerçek kelime anlarına (`kelime_duzelt.py` ile 5 ms RMS enerjisine hizalanmış) kilitlenir ve `_onizleme_sayfasi.png` ile doğrulanır.
+4. **Kelime-Kilitli Adımlar (`zamanlar/beats`) & Geometri Doğrulaması:** GSAP çizim adımları `kelimeler.json` içindeki gerçek kelime anlarına (`kelime_duzelt.py` 5 ms çözünürlüklü ses enerjisi analiziyle hizalanmış) kilitlenir ve `frame_lint.py` + `sahne_denetle.py --render-sonrasi` ile doğrulanır.
 
 ### B. İÇERİKTEN DOĞAN ÖZGÜN GÖRSEL DÜNYA MİMARİSİ (`video-style-director` & `video-style-critic`)
 Sabit şablon seçme ("her videoda aynı kart/kutu kalıbını kullanma") dönemi kalıcı olarak kapatılmıştır. Her yeni videoda görsel dünya, `.agents/skills/video-style-director/SKILL.md` iş akışıyla **doğrudan o senaryonun kendi nesnelerinden (`vernacular_world`) sıfırdan türetilir**:
@@ -46,19 +46,19 @@ Sabit şablon seçme ("her videoda aynı kart/kutu kalıbını kullanma") dönem
    - **Makale girizgâhı / yol haritası yasağı:** Yatay uzun videolarda `0–5 sn` tık doğrulama, `5–15 sn` bedel/gerilim, `15–60 sn` ilk somut değer + `8–12` görsel kesme uygulanır; *"25 yıllık deneyim / bugün şunları göreceğiz"* girizgâhı yasaktır.
    - **Shorts/Reels ilk 3 sn kırıcı kuralı:** Ters köşe önce, klişe örnek `4–6. saniyede` kanıt olarak verilir; ana videonun görsel dünyası korunarak ilk kare `2.5–3.5 sn`, maksimum `2–5 kelime`, tek odak ve yüksek kontrastla kurulur, hedef süre `35–48 sn` tutulur.
    - **Üretim öncesi SEO & yayın kapısı:** Her videoda 3 başlık adayı (uzmanlık + yüksek hacimli arama köprüsü), önerilen oynatma listesi ve bitiş ekranı yönlendirme köprüsü teslim edilir.
-9. **Nedensellik Köprüsü & "Pat Diye Geçiş" Yasağı (Anlatı Akış Kilidi):**
-   - **Cümle-İçi Köprü Kuralı:** Bir sorun, gözlem veya durumdan yeni bir kavrama, terime ya da istatistiğe **asla doğrudan ("pat diye") atlanmaz**. Önce 1 kısa nedensellik köprüsüyle (`6–12 kelime`: *"Bunun nedeni..."*, *"Çünkü..."*, *"Bu yüzden..."*) önceki cümledeki durumun yeni kavrama nasıl bağlandığı kurulur, ardından yeni terim/veri verilir.
+9. **Anlamsal Köprü & "Pat Diye Geçiş" Yasağı (Anlatı Akış İlkesi):**
+   - **Anlamsal Köprü İlkesi:** Bir sorun, gözlem veya durumdan yeni bir kavrama, terime ya da istatistiğe doğrudan ("pat diye") atlanmaz. Önce önceki cümledeki durumun yeni kavrama nasıl bağlandığını kuran kısa ve doğal bir anlamsal köprü kurulur, ardından yeni terim veya veri verilir (mekanik bağlaç ezberi yapılmaz).
    - **Domino Köprüsü & Konu Dışı Cümle Yasağı:** Hiçbir bölüm kendi içinde kapalı kalıp sıradaki başlığa rastgele atlamaz; her bölüm son cümlesiyle sonraki bölümün nedenini/sorusunu açar. Ana akışı bozan yan argümanlar senaryodan kesilir.
-   - **TTS Öncesi Köprü Kapısı:** Seslendirme üretilmeden önce senaryodaki her cümle-çifti ve sahne geçişi `kelime_denetle.py` köprü taramasından ve editoryal akış kontrolünden geçirilir.
+   - **TTS Öncesi Akış Kapısı:** Seslendirme üretilmeden önce senaryo `kelime_denetle.py` klişe/akış taramasından geçirilir.
 
 ---
 
-## 2. 100% YEREL DETERMINİSTİK MOTOR, SES MİKSAJI, POST-RENDER QA VE KAPANIŞ
+## 2. YEREL RENDER ODAKLI DETERMINİSTİK MOTOR, SES MİKSAJI, POST-RENDER QA VE KAPANIŞ
 
 * **Difüzyon Yasağı:** Midjourney, Kling, Runway, Flux vb. yapay zeka video difüzyon araçları ve `Math.random()` / `setTimeout` kesinlikle yasaktır.
-* **Ses Ön-İşleme & Hizalama (`araclar/ses/`):** `ses_analiz.py` ile dikey Reels'ta `>= 0.25 sn` duraksamalar `8 ms` crossfade ile kesilir (YouTube'da `--en-az-sn 0.65`); `zarf.json`, `kelimeler.json` ve harici `.srt` altyazı üretilir. `kelime_duzelt.py` kelime zamanlarını 5 ms RMS ses enerjisine hizalar; `kesim_denetim.py` jump-cut sonrası ses sürekliliğini denetler.
-* **Master Miksaj (`araclar/ses/master_miksaj.py` & `muzik_uret.py`):** Konuşma sesi `-16.0 LUFS` (`-1.5 dBFS` TP). Arkaplan müziğinde (`varliklar/arkaplan_muzik.mp3` mevcutsa veya `muzik_uret.py` ile üretilen telifsiz müzikte) `800–3000 Hz` konuşma bandı FFT ile `-5.5 dB` oyulur (`konusma_oyugu`) ve konuşma aktifken `-40.0 LUFS` fısıltı yatağına kısılır.
-* **Post-Render Kalite Kontrol Kapısı (`araclar/denetim/video_denetle.py`):** Bitmiş `.mp4` teslim edilmeden önce `video_denetle.py` (`kare_denetle.py`, `goz.py`, `ses_olc.py`, `efekt_profil.py`) çalıştırılarak donuk/kayıp/aykırı kare, EBU R128 ses sağlığı ve zaman-eksenli pano doğrulanır.
+* **Ses Ön-İşleme & Hizalama (`araclar/ses/`):** `ses_analiz.py` ile dikey Reels'ta `>= 0.25 sn` duraksamalar `8 ms` crossfade ile kesilir (YouTube'da `--en-az-sn 0.65`); `zarf.json`, `kelimeler.json` ve harici `.srt` altyazı üretilir. `kelime_duzelt.py` 5 ms çözünürlüklü ses enerjisi analiziyle kelime zamanlarını iyileştirir; `kesim_denetim.py` jump-cut sonrası ses sürekliliğini denetler.
+* **Master Miksaj (`araclar/ses/master_miksaj.py` & `muzik_uret.py`):** Konuşma sesi `-16.0 LUFS` (hedef TP `<= -1.5 dBTP`). Arkaplan müziğinde (`varliklar/arkaplan_muzik.mp3` mevcutsa veya `muzik_uret.py` ile üretilen telifsiz müzikte) `800–3000 Hz` konuşma bandı FFT ile `-5.5 dB` oyulur (`konusma_oyugu`) ve konuşma aktifken `-40.0 LUFS` fısıltı yatağına kısılır.
+* **Post-Render Kalite Kontrol Kapısı (`araclar/denetim/video_denetle.py`):** Bitmiş `.mp4` teslim edilmeden önce `video_denetle.py` (`kare_denetle.py`, `goz.py`, `ses_olc.py`, `efekt_profil.py`) çalıştırılarak donuk/kayıp/aykırı kare, EBU R128 ses sağlığı (hedef `<= -1.5 dBTP`, kritik tavan `> -1.0 dBTP`) ve zaman-eksenli pano (`goz_acilis.jpg`) doğrulanır.
 * **Kapanış Sahnesi (Outro):** Çalışma alanında `varliklar/kapanis_master.mp4` mevcutsa yatay YouTube videolarının sonuna eklenir; mevcut değilse son sahne HyperFrames editoryal özet ve aksiyon çağrısı olarak tamamlanır.
 * **Klasör Düzeni:** Kök dizine geçici dosya bırakılmaz. Proje dosyaları `uretimler/<proje-adi>/` altında, bitmiş teslimatlar `nihai-ciktilar/` altında tutulur.
 * **Referans Video Analizi:** Dışarıdan video linki veya dosyası geldiğinde `yt-dlp` ile indirilir, `araclar/referans/sahne_bul.py` ve `html_yap.py` ile sahne/stil analizi çıkarılıp `sahne_ureticisi.py` ve `referanslar/OGRENILEN_STILLER.md` içine kaydedilir.

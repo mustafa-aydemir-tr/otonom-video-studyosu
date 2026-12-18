@@ -89,7 +89,7 @@ Kullanıcı bir metin paylaştığında, sistem metnin uzunluğunu ve mantıksal
 * **Sessiz Tek Cümle Kuralı (The Silent One-Sentence Test):**
   - Mobil izleyicilerin büyük çoğunluğu videoyu sessiz izler. Her sahne, sesi hiç duymayan birinin ekrandaki dev kontrast, hiyerarşi ve zıtlık kartından ana fikri 1 saniyede anlamasını sağlayacak şekilde görselleştirilir.
 * **Swiss Motion & Tek Sinyal Rengi İlkesi:**
-  - Makul kutu boyutu (ortalı, üst-alt boşluklu), E-1–E-6 kalıpları (beyaz başlık + sarı alt başlık, çerçeveli vurgu, alıntı ve rakam kartları), `uzman_rozeti` zorunlu, O-1..O-3 küçük puntolu açıklama paragrafı yasak, sahne başına tek bir sinyal rengi (`#10B981` yeşil, `#2563EB` mavi veya `#FFDE43` amber).
+  - Kutusuz açık/dokulu yüzey (`style-brief.json`), başlık + alt vurgu hiyerarşisi, `uzman_rozeti` zorunlu, O-1..O-3 küçük puntolu açıklama paragrafı ve yuvarlak köşeli koyu SaaS kartı yasak, sahne başına tek bir sinyal rengi.
 * **Gömülü Altyazı YASAĞI:**
   - Video görüntüsünün üstüne asla kalıcı altyazı basılmaz. Görüntü saf, nefes alan editoryal netliktedir.
   - Her Reels için ayrı bir senkron `.srt` dosyası oluşturulur.
@@ -200,7 +200,7 @@ Her video için bağımsız sahne tablosu **Zorunlu V4 Storyboard Formatında (`
 - Her bölüm başlığında ses dosyasının adı, süresi ve **tam seslendirme metni** yer alır.
 - Uzun cümleler **3–6 saniyelik** hızlı kesimlere (`r01_a1.mp4`, `r01_a2.mp4`) bölünür.
 - Tablo **her seferinde değişmez şu 6 sütundan** oluşur:
-  `| Süre (sn) | O Anda Okunan Seslendirme Metni | Tür (🎥/🖼️/🖥️/✏️ E-1–E-6) | Ne Bulacaksınız / İçerik | Dosya Adı | Ekrandaki Başlık & Sarı Alt Başlık |`
+  `| Süre (sn) | O Anda Okunan Seslendirme Metni | Tür (🎥/🖼️/🖥️/✏️ G1_DEV_YAZI/CIZGI_ILLUSTRASYON) | Ne Bulacaksınız / İçerik | Dosya Adı | Ekrandaki Başlık & Alt Vurgu |`
 - Sonunda `<proje>/varliklar/` için işaretlenebilir (`- [ ]`) toplama kontrol listesi verilir.
 
 **Hibrit Mimari Kuralı Gereğince:**
@@ -213,7 +213,7 @@ Her video için bağımsız sahne tablosu **Zorunlu V4 Storyboard Formatında (`
    * **"Mobil uygulama vitrini"** ➔ `app-showcase`
    * **"Spot ışığı / imleç hareketi"** ➔ `yt-feather-highlight` / `agent-cursor`
 2. **Özgün Marka Giydirmesi:** İndirilen bileşen dikey 9:16 güvenli alana (`y=170px` ile `y=1620px` arası) yerleştirilir; bağlı olduğu ana videonun görsel dünyasına (`style-brief.json`; bağımsız tekil Reels'ta `video-style-director` çıktısına) uygun şekilde, ilk 3 saniyede maksimum 2–5 kelime tek odak, sıfır kart kalabalığı ve sıfır O-1..O-3 detay paragrafıyla uyarlanır ve konuşma sesine milisaniyelik kilitlenir.
-3. **Sıfırdan Kodlama:** Yalnızca katalogda birebir karşılığı olmayan saf editoryal yüzleşme ve kanca sahneleri (`✏️ E-2–E-6`) sıfırdan hafif dikey DOM olarak kodlanır.
+3. **Sıfırdan Kodlama:** Yalnızca katalogda birebir karşılığı olmayan saf editoryal yüzleşme ve kanca sahneleri (`✏️ G1_DEV_YAZI` / `CIZGI_ILLUSTRASYON` / `KAGIT_MUREKKEP_ESKIZ`) sıfırdan kutusuz dikey DOM olarak kodlanır.
 
 ### Adım 3: ElevenLabs Doğal Seslendirme Metni Teslimi (Yapay Etiketsiz, Temiz Türkçe)
 * Yapay zeka, kullanıcıya asla "seslendirme sentezini arka planda yerel scriptle yapacağım" demez.
@@ -228,9 +228,9 @@ Her video için bağımsız sahne tablosu **Zorunlu V4 Storyboard Formatında (`
   3. `faster-whisper` ile her kelimenin tam başlangıç ve bitiş saniyesini (`kelimeler.json`) ve harici `.srt` altyazısını (`altyazi.srt`) üretir.
 * `python araclar\ses\ses_analiz.py --goster kelimeler.json` ile kelime zamanları okunur ve her sahnenin `visual_manifest.json` içindeki `zamanlar` / `vurgu_kelimeleri` adımları doğrudan konuşulan kelimenin milisaniyesine kilitlenir.
 
-### Adım 5: Dikey HyperFrames Kodlama, Kontak Sayfası Denetimi (`_onizleme_sayfasi.png`) & Render
-* Her sahne 1080x1920 olarak kodlanır; GSAP süreleri ve iç adımları (`window.__sceneBeats`) Adım 4'te çıkarılan gerçek kelime milisaniyelerine kilitlenir.
-* HyperFrames ile render edilir ve ardından **zorunlu olarak** `python araclar\denetim\sahne_denetle.py <proje_klasoru>` çalıştırılarak kutu boyutu, merkezleme ve üst-alt boşluk denetlenir ve tüm sahnelerin tek bakışta görüldüğü **`_onizleme_sayfasi.png`** kontak sayfası oluşturulur.
+### Adım 5: Dikey HyperFrames Kodlama, Geometri Denetimi (`frame_lint.py` & `sahne_denetle.py`) & Render
+* Her sahne 1080x1920 olarak kodlanır; GSAP süreleri ve iç adımları (`window.__sceneBeats`) Adım 4'te çıkarılan gerçek kelime zamanlarına kilitlenir.
+* HyperFrames ile render edilir ve ardından **zorunlu olarak** `python araclar\denetim\sahne_denetle.py <proje_klasoru> --render-sonrasi` ve `frame_lint.py` çalıştırılarak kutu yasağı, merkezleme, üst-alt boşluk ve eksiksiz MP4 çıktısı doğrulanır.
 
 ### Adım 6: Çakışmasız 16-Motorlu SFX ve FFT Konuşma Oyuklu Master Montaj (`sfx_uret.py` & `master_miksaj.py`)
 * **Otomatik Kareye Kilitli SFX (`0.22 sn` Çakışma Korumalı):** `python araclar\sfx\sfx_uret.py --manifest visual_manifest.json sfx_auto.wav` çalıştırılarak 16 prosedürel ses motorundan (`vurus`, `tik`, `whoosh`, `fis`, `kut`, `sayac`, `zil`, `pop`, `para`, `kasa`, `karalama`, `cizgi`, `yukselis`, `dusus`, `gum`, `pirilti`) oluşan temiz efekt kanalı üretilir.
