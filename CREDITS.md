@@ -31,6 +31,10 @@ Bu çalışma alanı paketi, özgün prodüksiyon kuralları ve yerel Python ara
 ### GL Transitions (`araclar/gecisler/gl-transitions.json`)
 * **Lisans:** MIT License (GL Transitions topluluğu açık kaynak geçiş shader ve parametre tanımları).
 
+### GSAP (`araclar/motor/vendor/gsap.min.js`)
+* **Lisans:** Standard GreenSock License (`https://gsap.com/licensing/`)
+* **Kapsam:** Çevrimdışı deterministik zaman çizelgesi render'ı için yerel paketlenen `GSAP 3.15.0` çekirdeği.
+
 ---
 
 ## 2. Yaklaşımından İlham Alınan Açık Kaynak Projeler

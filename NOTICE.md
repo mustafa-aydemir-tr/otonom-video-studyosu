@@ -8,6 +8,7 @@ Bu depodaki özgün prodüksiyon kuralları, şablonlar, kılavuzlar ve yerel Py
 2. **Kare Ustası (`.agents/skills/kare-ustasi/`)** — MIT License (`.agents/skills/kare-ustasi/LICENSE.txt`); Supertonic OpenRAIL-M, `sherpa-onnx` Apache 2.0, Natural Earth Public Domain
 3. **Pixabay SFX Varlıkları (`.agents/skills/media-use/audio/assets/sfx/`)** — Pixabay Content License (`.agents/skills/media-use/audio/assets/sfx/CREDITS.md`)
 4. **GL Transitions (`araclar/gecisler/gl-transitions.json`)** — MIT License
-5. **Edit Motoru İlham Kaynağı (`fornhere/edit-motoru` / `fornhere/cop-adam-short`)** — MIT License
+5. **GSAP 3.15.0 (`araclar/motor/vendor/gsap.min.js`)** — Standard GreenSock License
+6. **Edit Motoru İlham Kaynağı (`fornhere/edit-motoru` / `fornhere/cop-adam-short`)** — MIT License
 
 Ayrıntılı bileşen eşleştirmeleri için [CREDITS.md](CREDITS.md) dosyasına bakınız.

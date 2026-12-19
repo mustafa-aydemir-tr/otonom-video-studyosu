@@ -1,6 +1,7 @@
 ---
 name: video-style-critic
-description: Render edilmiş video karelerini (PNG) ve HTML kompozisyonunu denetler; kutu ve kart tekrarı, küçük yazı, taşma, kontrast ve içeriğe uygunluk sorunlarını bulur. Use after rendering keyframes, before delivering a video, or when a design looks generic or boxy.
+description: >-
+  Render edilmiş video karelerini (PNG) ve HTML kompozisyonunu (frame_lint.py + gözle denetim) inceler; kutu/kart tekrarı, küçük yazı, taşma, kontrast ve sıradanlık sorunlarını yakalar. "Bu kare teslim edilebilir mi, çok mu kutulu/slayt gibi duruyor, yönü değiştirmeli miyim yoksa cilalamalı mıyım" gibi değerlendirme sorularında ve anahtar kare sonrasında kullan. Yeni yön için video-style-director kullan.
 ---
 
 # Video Stil Eleştirmeni

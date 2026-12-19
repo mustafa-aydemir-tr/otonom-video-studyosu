@@ -1,4 +1,4 @@
-# Otonom Video Stüdyosu v2.1
+# Otonom Video Stüdyosu v2.2
 
 > **Metin yazarları, danışmanlar, eğitmenler ve kendi alanının uzmanları için:** Yapay zekâ kodlama ortamlarını (`Google Antigravity`, `Cursor`, `Windsurf`, `Claude Code`, `VS Code`) bir video yönetmeni çalışma alanına dönüştüren; yerel render odaklı, açık kaynaklı yatay (`16:9` YouTube) ve dikey (`9:16` Reels/Shorts) video prodüksiyon sistemi.
 
@@ -12,7 +12,7 @@ Kurgu ve görselleştirme kalitesini teknik doküman okumadan doğrudan görmek 
 
 ---
 
-## Tek Tıkla Ücretsiz İndir (v2.1)
+## Tek Tıkla Ücretsiz İndir (v2.2)
 
 Git veya komut satırıyla uğraşmak istemiyorsanız aşağıdaki doğrudan indirme bağlantılarını kullanabilirsiniz *(üyelik veya bülten aboneliği şartı yoktur)*:
 
@@ -29,21 +29,21 @@ Git veya komut satırıyla uğraşmak istemiyorsanız aşağıdaki doğrudan ind
 
 Bu proje klasik bir masaüstü video montaj programı değildir; **metninizi ve ses kaydınızı alan, yapay zekâ ajanı aracılığıyla sahne kurgusunu planlayan ve yerel render motorlarıyla video üreten bir prodüksiyon çalışma alanıdır.**
 
-* **Yerel Render Odaklı Açık Mimari:** Render motoru (`HyperFrames` + `FFmpeg` + `Python`) bilgisayarınızda çalışır ve render başına kredi almaz. *(Şeffaflık notu: HTML sahne şablonlarındaki GSAP/Google Fonts CDN bağlantıları, ilk kurulum ve seçtiğiniz AI editörünün kendi model planı/kotası internet erişimi gerektirir.)*
-* **Jilet Gibi Türkçe Tipografi:** Difüzyon tabanlı video araçları gibi ekrandaki tabloları ve Türkçe karakterleri (`ı İ ğ Ğ ş Ş ç Ç ö Ö ü Ü`) eritmez; tüm başlık ve diyagramlar vektörel HTML5/CSS/GSAP ile Full HD (`1080p`, `30 FPS`) çizilir.
-* **5 ms Çözünürlüklü Ses Enerjisi Analizi:** `ses_analiz.py` (`Faster-Whisper`) ile çıkarılan kelime zamanlarını `kelime_duzelt.py` aracılığıyla 5 ms çözünürlüklü ses enerjisi analiziyle iyileştirir, animasyonları konuşma akışına bağlar.
+* **Çevrimdışı Render Odaklı Açık Mimari:** Render motoru (`HyperFrames` + `FFmpeg` + `Python`), yerel GSAP (`araclar/motor/vendor/gsap.min.js`) ve çevrimdışı Türkçe uyumlu tipografi yığınıyla bilgisayarınızda çalışır ve render başına kredi almaz. *(İlk kurulum, isteğe bağlı stok medya/TTS API çağrıları ve seçtiğiniz AI editörünün kendi model planı/kotası internet erişimi gerektirir.)*
+* **Jilet Gibi Türkçe Tipografi:** Difüzyon tabanlı video araçları gibi ekrandaki tabloları ve Türkçe karakterleri (`ı İ ğ Ğ ş Ş ç Ç ö Ö ü Ü`) eritmez; tüm başlık ve diyagramlar vektörel HTML5/CSS/GSAP ile Full HD (`1080p`, `30 FPS`, `16:9` ve `9:16`) çizilir.
+* **5 ms Çözünürlüklü Ses Enerjisi Analizi:** `ses_analiz.py` (`Faster-Whisper`) ile çıkarılan kelime zamanlarını `kelime_duzelt.py` aracılığıyla 5 ms çözünürlüklü ses enerjisi analiziyle iyileştirir, animasyonları Türkçe sınır-duyarlı konuşma eşlemesiyle akışa bağlar.
 
 ---
 
-## v2.1 ile Neler Yenilendi ve Sağlamlaştırıldı?
+## v2.2 ile Neler Sağlamlaştırıldı?
 
-| Alan | v2.0 → v2.1 İyileştirmesi |
+| Alan | v2.1 → v2.2 İyileştirmesi |
 | :--- | :--- |
-| **Motor & Zero-Box Uyumu** | `sahne_ureticisi.py` içindeki eski yarışma varsayılan verileri silindi (eksik parametrede açık hata verir); `CANLI_EDITOR` ve `FINANSAL_GRAFIK` kutusuz açık tuvale taşındı; `G1_DEV_YAZI` üreticisi eklendi. |
-| **Güvenlik & Platform** | Tüm HTML metinlerine `html.escape()`, FFmpeg metinlerine güvenli kaçış eklendi; `shell=True` kaldırıldı ve sistem fontu otomatik algılaması eklendi. |
-| **QA & Ses Hizalama** | `sahne_denetle.py --render-sonrasi` ile eksik `.mp4` çıktıları kesin `FAIL` sayılır; `video_denetle.py` True Peak hedefi (`<= -1.5 dBTP`, kritik tavan `> -1.0 dBTP`) hizalandı. |
-| **Tekrarlanabilir Kurulum** | Sabitlenmiş `requirements.txt` ve tek komutluk ortam doğrulayıcısı `araclar/kurulum_kontrol.py` eklendi. |
-| **Lisans & Gizlilik Şeffaflığı** | `LICENSE` saf MIT metnine çevrildi, üçüncü parti bildirimleri `NOTICE.md` / `CREDITS.md` dosyalarına ayrıldı ve `DO_NOT_TRACK=1` telemetri koruması belgelendi. |
+| **Çevrimdışı GSAP & Tipografi** | Tüm HTML şablonlarından `cdn.jsdelivr.net` ve `fonts.googleapis.com` bağımlılıkları kaldırıldı; yerel `araclar/motor/vendor/gsap.min.js` ve çevrimdışı Türkçe font yığınları bağlandı. |
+| **Zero-Box + `9:16` + `style-brief.json`** | Kalan 5 şablon (`YIRTIK_KAGIT_KART`, `ESKIZ_SUTUN_GRAFIK`, `IKON_INSAN_ORANI`, `BASAMAK_MERDIVEN`, `NEDENSELLIK_KOPRUSU`) kutusuz açık tuvale taşındı; `16:9` / `9:16` çözünürlük ve `style-brief.json` tema desteği eklendi. |
+| **Türkçe Kelime Kilidi & Zaman Şeması** | `kelime_zamanlarini_coz()` kısa kelimelerdeki yanlış pozitifleri önleyen Türkçe sınır-duyarlı eşlemeye ve açık `beats_goreceli` / `zamanlar_mutlak` şemasına geçti (`sfx_uret.py` ile uyumlu). |
+| **QA & Paket Sağlamlaştırma** | `video_denetle.py` PEP 484 tip belirteçleri, `ffprobe` timeout, A/V drift kontrolü, çözünürlük doğrulaması, çift True Peak uyarı temizliği ve `--max-uyari-pano` (varsayılan `6`) eklendi; `araclar/` Python paketi hâline getirildi. |
+| **Test, CI & Depo Hijyeni** | `pyproject.toml`, `.gitattributes` (Linguist vendor işaretleme), `tests/` birim test paketi (`unittest`/`pytest` uyumlu) ve GitHub Actions CI iş akışı eklendi. |
 
 ---
 
@@ -57,13 +57,14 @@ Bu proje klasik bir masaüstü video montaj programı değildir; **metninizi ve 
 3. **FFmpeg:** Windows PowerShell'de `winget install Gyan.FFmpeg` çalıştırın; pencereyi yeniden açıp `ffmpeg -version` ile doğrulayın.
 4. **Yapay Zeka Çalışma Alanı:** [Google Antigravity](https://antigravity.google/), [Cursor](https://www.cursor.com/), Windsurf, Claude Code veya [VS Code](https://code.visualstudio.com/).
 
-### 2. Python Bağımlılıkları ve Ortam Kontrolü
-Paketi klasöre çıkarttıktan (veya `git clone` yaptıktan) sonra proje klasöründe şu 3 komutu çalıştırın:
+### 2. Python Bağımlılıkları, Ortam Kontrolü ve Testler
+Paketi klasöre çıkarttıktan (veya `git clone` yaptıktan) sonra proje klasöründe şu komutları çalıştırın:
 
 ```powershell
 pip install -r requirements.txt
 playwright install chromium
 python araclar/kurulum_kontrol.py
+python -m unittest discover -s tests -v
 ```
 
 `SONUÇ: Tüm zorunlu bağımlılıklar hazır!` çıktısını gördüğünüzde stüdyonuz kurulmuştur.
@@ -84,11 +85,14 @@ HYPERFRAMES_NO_TELEMETRY=1
 ## Motor ve Klasör Mimarisi
 
 ```text
-video-studyo-paketi-v2/
+otonom-video-studyosu/
 ├── AGENTS.md / GEMINI.md / CLAUDE.md          # Evrensel yönetmenlik anayasası
 ├── KURULUM_REHBERI.md                         # Çevrimdışı adım adım kurulum kılavuzu
 ├── Adim_Adim_Video_Studyo_Kilavuzu_v2.pdf     # 8 sayfalık görselli PDF kılavuz
-├── requirements.txt                           # Python paket bağımlılıkları
+├── pyproject.toml / requirements.txt          # Python paket ve bağımlılık tanımları
+├── .gitattributes                             # Linguist vendor işaretlemeleri
+├── .github/workflows/ci.yml                   # GitHub Actions CI (Linux + Windows)
+├── tests/                                     # Birim testleri (unittest / pytest)
 ├── LICENSE / NOTICE.md / CREDITS.md           # Saf MIT lisansı & üçüncü parti bildirimleri
 ├── .env.ornek                                 # API anahtarları ve DO_NOT_TRACK=1 şablonu
 ├── .agents/
@@ -98,7 +102,7 @@ video-studyo-paketi-v2/
 ├── araclar/
 │   ├── kurulum_kontrol.py                     # Ortam ve bağımlılık doğrulayıcı (doctor)
 │   ├── denetim/                               # kelime_denetle, telaffuz_duzelt, sahne_denetle, video_denetle, kare_denetle, goz
-│   ├── motor/                                 # sahne_ureticisi.py (10 yerleşik motor + özel HyperFrames HTML sahneleri)
+│   ├── motor/                                 # sahne_ureticisi.py + vendor/gsap.min.js (10 motor, 16:9 & 9:16)
 │   ├── ses/                                   # ses_analiz, kelime_duzelt, kesim_denetim, ses_olc, efekt_profil, master_miksaj, muzik_uret
 │   ├── sfx/                                   # sfx_uret.py (16 prosedürel ses efekti motoru)
 │   ├── gecisler/                              # gecis_yap.py & gl-transitions.json (69 geçiş)

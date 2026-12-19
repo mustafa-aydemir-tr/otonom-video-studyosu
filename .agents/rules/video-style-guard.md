@@ -12,3 +12,4 @@ description: "Video, sahne veya animasyon kompozisyonu (HTML/CSS/GSAP, HyperFram
 5. Tüm videoyu kodlamadan önce yalnızca **2 anahtar kare** (açılış + en zor bölüm) üret, `video-style-critic` (`frame_lint.py`) ile denetle ve kullanıcı onayı al. `FAIL` çıkan ekranı düzeltmeden teslim etme.
 6. Kullanıcı bir stili beğendiğinde veya eleştirdiğinde bunu bitmiş şablon olarak değil, sevilen/sevilmeyen malzeme ve kısıt olarak `.agents/video-style/taste.md` içine kaydet.
 7. Türkçe metin: `<html lang="tr">`, `ı İ ğ Ğ ş Ş ç Ç ö Ö ü Ü` glifleri doğrulanmış font zorunludur.
+8. **Eşit Ağırlık (Simetri) Kuralı:** Stil yönleri, görsel arketipler veya kapak seçenekleri tanımlanırken/sunulurken veriyle kanıtlanmış bir üstünlük yoksa her seçeneğe eşit uzunluk ve detay ver; tek bir seçeneği daha uzun anlatmak örtük model önyargısı ve tekdüzelik üretir.

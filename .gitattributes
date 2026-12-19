@@ -1,0 +1,5 @@
+.agents/skills/hyperframes/** linguist-vendored
+.agents/skills/media-use/** linguist-vendored
+.agents/skills/kare-ustasi/** linguist-vendored
+araclar/motor/vendor/** linguist-vendored
+araclar/gorsel_katalog_izle.html linguist-documentation

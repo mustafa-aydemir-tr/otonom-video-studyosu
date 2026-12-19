@@ -1,4 +1,4 @@
-# Otonom Video Stüdyosu v2.1 — Python Bağımlılıkları
+# Otonom Video Stüdyosu v2.2 — Python Bağımlılıkları
 # Kurulum: pip install -r requirements.txt
 # Ardından (frame_lint.py için): playwright install chromium
 numpy>=1.26.0

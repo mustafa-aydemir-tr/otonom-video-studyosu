@@ -1,5 +1,20 @@
 # Sürüm Geçmişi (`CHANGELOG.md`)
 
+## v2.2.0 — 2026-12-19 (Çevrimdışı Motor, 9:16/Zero-Box Uyumu, Test ve CI Sürümü)
+### Teknik İyileştirmeler
+* **Çevrimdışı GSAP & Tipografi (`araclar/motor/sahne_ureticisi.py`):**
+  * Yerel `araclar/motor/vendor/gsap.min.js` (`GSAP 3.15.0`) eklendi; tüm HTML şablonları `cdn.jsdelivr.net` ve `fonts.googleapis.com` bağımlılığından arındırıldı.
+* **Zero-Box, `9:16` Dikey ve `style-brief.json` Uyumu (`sahne_ureticisi.py`):**
+  * `YIRTIK_KAGIT_KART`, `ESKIZ_SUTUN_GRAFIK`, `IKON_INSAN_ORANI`, `BASAMAK_MERDIVEN` ve `NEDENSELLIK_KOPRUSU` gölgeli kutulardan arındırılıp açık tuvale taşındı.
+  * `resolve_dimensions()` ile `16:9` / `9:16` çözünürlük ve dikey güvenli alan desteği; `load_style_tokens()` ile `style-brief.json` tema token desteği eklendi.
+  * `escape_ffmpeg_drawtext()` içine `[` ve `]` kaçışları eklendi; `PROJ_ROOT` dinamikleştirildi.
+* **Türkçe Kelime Kilidi & Açık Zaman Şeması (`sahne_ureticisi.py`, `sfx_uret.py`):**
+  * Kısa kelimelerde yanlış pozitifleri önleyen Türkçe sınır-duyarlı eşleme (`İ`/`I` uyumlu) ve açık `beats_goreceli` / `zamanlar_mutlak` ayrımı eklendi.
+* **QA & Paket Sağlamlaştırma (`video_denetle.py`):**
+  * PEP 484 tip belirteçleri, `ffprobe` timeout, A/V drift kontrolü, çözünürlük doğrulaması, çift True Peak uyarısı temizliği ve `--max-uyari-pano` (varsayılan `6`) eklendi.
+  * `araclar/` altına `__init__.py` dosyaları eklenerek gerçek Python paket yapısı kuruldu.
+* **Açık Kaynak Olgunluğu:** `pyproject.toml`, `.gitattributes` (Linguist vendor işaretleme), `tests/` birim test paketi (`unittest`/`pytest` uyumlu) ve `.github/workflows/ci.yml` eklendi.
+
 ## v2.1.0 — 2026-12-18 (Sağlamlaştırma ve Güvenilirlik Sürümü)
 ### Teknik Yamalar ve İyileştirmeler
 * **Motor & Zero-Box Tutarsızlığı Giderildi (`araclar/motor/sahne_ureticisi.py`):**

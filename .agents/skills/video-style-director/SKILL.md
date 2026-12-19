@@ -1,6 +1,7 @@
 ---
 name: video-style-director
-description: Eğitim videosu veya slayt dizisi için içeriğe özgü görsel stil üretir; senaryoyu analiz eder, birbirinden uzak 6 yön üretir, önceki videolarla karşılaştırıp tekrarı engeller ve style-brief.json çıkarır. Use when starting a new video, designing scenes, choosing a visual style, or when outputs keep looking like the same card/box template.
+description: >-
+  Eğitim videosu için senaryonun kendi nesnelerinden 6 uzak görsel yön üretir, önceki videolarla mesafe kontrolü (style_ledger) yapıp style-brief.json çıkarır. "Bu video nasıl bir görsel dünya taşımalı, bu stil başka videolara fazla mı benziyor, hangi bölüm gramerini seçmeliyim" gibi görsel karar ve yeni video başlangıçlarında kullan. Kare/PNG denetimi için video-style-critic kullan.
 ---
 
 # Video Stil Direktörü
@@ -18,7 +19,7 @@ Model kendi başına rastgele seçemez; kendi varsayılanına döner. Önce `.ag
 Dönen iki forced constraint eksenini, aşağıdaki 6 yönün en az ikisinde kullan. Yalnızca içerik temelli yazılı gerekçeyle reddedebilirsin.
 
 ## 3. Altı yön üret
-`references/divergence-protocol.md` protokolünü uygula. Her yön: bir dünya (world_family), bir metafor, senaryodan bir alıntı ve olasılık tahmini. En az 2 yön 0,10 altında olasılıklı "kuyruk" yön olsun. Yönler birbirinden en az 4 eksende farklı olsun.
+`references/divergence-protocol.md` protokolünü uygula. Her yön: bir dünya (world_family), bir metafor, senaryodan bir alıntı ve olasılık tahmini. En az 2 yön 0,10 altında olasılıklı "kuyruk" yön olsun. Yönler birbirinden en az 4 eksende farklı olsun. **Eşit ağırlık (simetri) kuralı:** 6 yönün tamamını eşit yapı ve uzunlukta yaz; tek bir yönü daha detaylı anlatarak örtük önyargı üretme.
 
 ## 4. Eleme testleri
 Geçemeyen yönü at:

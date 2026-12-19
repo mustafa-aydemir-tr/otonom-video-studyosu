@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-Otonom Video Stüdyosu v2.1 — Kurulum ve Ortam Doğrulama Aracı (doctor.py).
+Otonom Video Stüdyosu v2.2 — Kurulum ve Ortam Doğrulama Aracı (doctor.py).
 
 Kullanım:
   python araclar/kurulum_kontrol.py
@@ -38,7 +38,7 @@ SYSTEM_TOOLS = [
 
 def main():
     print("=" * 64)
-    print("OTONOM VİDEO STÜDYOSU v2.1 — KURULUM KONTROLÜ")
+    print("OTONOM VİDEO STÜDYOSU v2.2 — KURULUM KONTROLÜ")
     print("=" * 64)
     failures = []
 

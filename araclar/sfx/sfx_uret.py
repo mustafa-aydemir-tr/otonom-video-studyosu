@@ -355,10 +355,18 @@ def manifestten_olaylar_uret(manifest_path, fps=30):
             if idx > 0:
                 olaylar.append({"saniye": max(0.0, bas_t - 0.15), "tur": "whoosh", "oncelik": 3})
 
-            # Arketipe özel ana giriş ve adım sesleri
-            zamanlar = s.get("zamanlar") or s.get("beats") or []
-            # Eğer zamanlar mutlak saniye değilse (sahne içi göreceli ise) dönüştür
-            mutlak_zamanlar = [z if z >= bas_t else bas_t + z for z in zamanlar]
+            # Arketipe özel ana giriş ve adım sesleri (açık zaman şeması öncelikli)
+            if s.get("zamanlar_mutlak"):
+                mutlak_zamanlar = [float(z) for z in s["zamanlar_mutlak"]]
+            elif s.get("beats_goreceli"):
+                mutlak_zamanlar = [bas_t + float(b) for b in s["beats_goreceli"]]
+            elif s.get("beats"):
+                mutlak_zamanlar = [bas_t + float(b) for b in s["beats"]]
+            elif s.get("zamanlar"):
+                # Geriye uyumlu legacy 'zamanlar' alanı
+                mutlak_zamanlar = [float(z) if float(z) >= bas_t else bas_t + float(z) for z in s["zamanlar"]]
+            else:
+                mutlak_zamanlar = []
             if not mutlak_zamanlar:
                 mutlak_zamanlar = [bas_t + 0.35, bas_t + min(dur * 0.55, 2.2)]
 

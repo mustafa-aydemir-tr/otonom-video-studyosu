@@ -1,4 +1,4 @@
-# Otonom Video Stüdyosu v2.1 — Adım Adım Kurulum ve Kullanım Kılavuzu
+# Otonom Video Stüdyosu v2.2 — Adım Adım Kurulum ve Kullanım Kılavuzu
 
 > **Amaç:** Kod yazmadan, tasarım programlarıyla boğuşmadan; kendi bilgisayarınızda yerel render odaklı çalışarak yatay (`16:9` YouTube) ve dikey (`9:16` Reels/Shorts) eğitim videoları üretmek.
 > **Desteklenen Yapay Zeka Arayüzleri:** Google Antigravity, Cursor, Windsurf, Claude Code, VS Code (Cline / Roo Code / Copilot).
@@ -6,7 +6,7 @@
 
 ---
 
-## v2.1 İLE NELER YENİLENDİ VE SAĞLAMLAŞTIRILDI?
+## v2.2 İLE NELER YENİLENDİ VE SAĞLAMLAŞTIRILDI?
 - **Mutlak Kutu Yasağı (Zero-Box) & Motor Uyumu:** Tekdüze koyu yuvarlak köşeli SaaS/PowerPoint kartları yasaklandı; `CANLI_EDITOR`, `FINANSAL_GRAFIK` ve `G1_DEV_YAZI` dahil tüm üretici motorlar kutusuz açık tuvalle ve `html.escape()` korumasıyla hizalandı.
 - **Sahte Varsayılan Veriler Temizlendi:** Eksik sahne parametrelerinde artık uydurma rakam basılmaz; motor açık hata vererek durur ve `--render-sonrasi` ile eksik `.mp4` çıktıları kesin `FAIL` sayılır.
 - **İçerikten Doğan Özgün Görsel Dünya (`video-style-director` & `video-style-critic`):** Her video `style_ledger.py` mesafe kontrolü (`>= 0.55`) ile kendi konusundan özgün bir `style-brief.json` türetir; tam üretime geçmeden önce **2 Anahtar Kare** (`frame_lint.py` denetimli) sizin onayınıza sunulur.

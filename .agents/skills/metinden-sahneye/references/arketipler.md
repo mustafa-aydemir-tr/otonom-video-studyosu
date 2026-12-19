@@ -3,7 +3,7 @@
 Bu rehber, metin yazarlığı ve düşünce liderliği kavramlarını **100% HyperFrames (HTML5 / CSS / GSAP)** ile kodlayarak hareketli grafik sahnelerine dönüştürmek için kullanılır.
 
 > [!IMPORTANT]
-> Yapay zeka görsel (Midjourney/Flux) ve video (Flow/Kling/Vibes) difüzyon araçları tamamen iptal edilmiştir. Tüm grafik ve şema sahneleri doğrudan kodla inşa edilir.
+> **Zero-Box / `video-style-director` Uyarlama Notu:** Bu dosyadaki yapısal arketipler (zıtlık, dönüşüm akışı, matris, eşik dinamiği) korunur; ancak **görsel yüzey, renkler ve düzen** eski koyu kart paleti (`#0F1115`) veya eşit 3'lü kutular yerine her videonun `style-brief.json` **kutusuz dokulu tuvaline** giydirilir (`video-style-guard.md` uyarısınca `CARD_REPEAT` / `DARK_BOX` yasaktır). Yapay zeka görsel/video difüzyon araçları tamamen iptal edilmiştir.
 
 ---
 

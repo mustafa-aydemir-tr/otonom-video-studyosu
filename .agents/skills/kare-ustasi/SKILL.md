@@ -1,6 +1,7 @@
 ---
 name: kare-ustasi
-description: Create original narrated 2D animated Shorts, Reels and explainers from a topic, including script, acting characters, scene-specific code, captions, procedural sound and an MP4. Use for Kare Ustası animation tutorials, flat cartoon stories, science cutaways, stick-style storytelling or map explainers. Supports local Turkish narration with automatic GitHub setup and the original English Kokoro helper or a supplied recording. CPU rendering with Python, Pillow and FFmpeg; no paid image/video generation API required.
+description: >-
+  Create narrated 2D animated Shorts, Reels, and explainers (Python, Pillow, FFmpeg; no paid video API) with acting characters, scene code, captions, and sound. Use for flat cartoon stories, science cutaways, stick-style or map explainers, or when judging if a topic fits 2D character animation over HTML motion graphics. Supports local Turkish (Supertonic 3) and English (Kokoro) voice. For HyperFrames videos, see metinden-reelse or metinden-sahneye.
 ---
 
 # Kare Ustası
@@ -9,7 +10,7 @@ Build an animated short, not a slideshow. Work in a new project directory. Resol
 
 ## Execution and honesty
 
-First run `python SKILL_DIR/scripts/doctor.py`. Require Python 3.10+, Pillow and FFmpeg. Install Pillow only when needed (`python -m pip install Pillow`). Check FFmpeg availability; if absent, use an available package manager or request the user install FFmpeg. Do not claim an MP4 exists without rendering it.
+First run `python SKILL_DIR/scripts/doctor.py`. Require Python 3.10+, Pillow and FFmpeg. Install Pillow only when needed (`python -m pip install Pillow`). Check FFmpeg availability; if absent, use an available package manager or request the user install FFmpeg. Do not claim an MP4 exists without rendering it. For Turkish quick-start and setup notes, see [references/kullanim-tr.md](references/kullanim-tr.md).
 
 This package does not unlock models or remove Claude usage limits. A Free account must expose Skills and code/file execution. If execution, dependency installation or internet access is unavailable, explain the actual blocker. Offer downloadable source files or a local run, clearly distinguishing those from a finished MP4. Never promise unlimited free production.
 

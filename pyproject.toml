@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "otonom-video-studyosu"
+version = "2.2.0"
+description = "Deterministik HTML5/CSS/GSAP + HyperFrames + FFmpeg tabanli Turkce video produksiyon ve post-render QA sistemi."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+dependencies = [
+    "numpy>=1.26.0",
+    "Pillow>=10.0.0",
+    "opencv-python>=4.9.0",
+    "requests>=2.31.0",
+    "faster-whisper>=1.0.0",
+    "playwright>=1.45.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",
+]
+
+[tool.setuptools.packages.find]
+include = ["araclar*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-v"
