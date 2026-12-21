@@ -14,6 +14,8 @@ Checks per frame (exit code 1 if any FAIL):
   OVERFLOW     text clipped by its container
   OVERLAP      two text blocks overlap (WARN only: confirm on the PNG)
   CONTRAST     text colour vs nearest solid background below 4.5:1 (WARN)
+  HAIRLINE     visible SVG stroke thinner than 1.8px (YouTube compression risk, WARN)
+  UI_ZONE      leaf text inside bottom player/UI zone (10% horizontal / 15% vertical, WARN)
   LANG         <html lang="tr"> missing
 """
 import argparse
@@ -75,7 +77,7 @@ JS = r"""
   });
   const hasText = e => [...e.childNodes].some(n => n.nodeType === 3 && n.textContent.trim().length > 0);
   const textOwn = e => [...e.childNodes].filter(n => n.nodeType === 3).map(n => n.textContent.trim()).join(' ');
-  const cards = [], darkBoxes = [], texts = [], fonts = [], overflow = [], contrast = [];
+  const cards = [], darkBoxes = [], texts = [], fonts = [], overflow = [], contrast = [], hairlines = [], uiZone = [];
 
   for (const e of all) {
     const s = getComputedStyle(e), r = e.getBoundingClientRect();
@@ -113,7 +115,14 @@ JS = r"""
                 : { l: q.left, t: q.top, r: q.right, b: q.bottom };
         }
       }
-      if (u) texts.push({ t: t.slice(0, 40), x: u.l - rb.x, y: u.t - rb.y, w: u.r - u.l, h: u.b - u.t, fs, el: e });
+      if (u) {
+        texts.push({ t: t.slice(0, 40), x: u.l - rb.x, y: u.t - rb.y, w: u.r - u.l, h: u.b - u.t, fs, el: e });
+        const uiLimit = (rb.width >= rb.height) ? rb.height * 0.90 : rb.height * 0.85;
+        const inBadge = cls.includes('uzman-rozeti') || e.closest('.uzman-rozeti') || cls.includes('author-badge') || e.closest('.author-badge');
+        if (!inBadge && (u.b - rb.y) > uiLimit) {
+          uiZone.push(t.slice(0, 32));
+        }
+      }
       fonts.push({ t: t.slice(0, 40), fs });
       if (e.scrollWidth > e.clientWidth + 4 && s.overflow !== 'visible') overflow.push(t.slice(0, 40));
 
@@ -147,7 +156,22 @@ JS = r"""
       }
     }
   }
-  return { W: rb.width, H: rb.height, cards, darkBoxes, fonts, overflow, contrast, overlaps, lang: document.documentElement.lang };
+  const svgShapes = root.querySelectorAll('svg path, svg line, svg rect, svg circle, svg ellipse, svg polyline, svg polygon');
+  for (const el of svgShapes) {
+    const s = getComputedStyle(el);
+    if (s.display === 'none' || s.visibility === 'hidden' || parseFloat(s.opacity) <= 0.05) continue;
+    const stroke = s.stroke;
+    const sw = parseFloat(s.strokeWidth);
+    const sop = parseFloat(s.strokeOpacity);
+    if (!stroke || stroke === 'none' || stroke === 'rgba(0, 0, 0, 0)') continue;
+    if (!(sop > 0.1) || !(sw > 0 && sw < 1.8)) continue;
+    const r = el.getBoundingClientRect();
+    if (Math.max(r.width, r.height) >= 24) {
+      hairlines.push({ tag: el.tagName.toLowerCase(), sw: Math.round(sw * 100) / 100, size: Math.round(Math.max(r.width, r.height)) });
+    }
+  }
+
+  return { W: rb.width, H: rb.height, cards, darkBoxes, fonts, overflow, contrast, overlaps, hairlines, uiZone, lang: document.documentElement.lang };
 }
 """
 
@@ -208,6 +232,11 @@ async def main(a):
                 issues.append(("WARN", "OVERLAP", " | ".join(f"{x} x {y}" for x, y in d["overlaps"][:3])))
             if d["contrast"]:
                 issues.append(("WARN", "CONTRAST", ", ".join(f"{c['t']} ({c['ratio']}:1)" for c in d["contrast"][:3])))
+            if d.get("hairlines"):
+                sample_sw = d["hairlines"][0]["sw"]
+                issues.append(("WARN", "HAIRLINE", f"{len(d['hairlines'])} adet <1.8px ince SVG çizgisi (örn. {sample_sw}px; YouTube sıkıştırmasında silikleşebilir, >=2px kullanın)"))
+            if d.get("uiZone"):
+                issues.append(("WARN", "UI_ZONE", f"Alt oynatıcı/UI güvenli bölgesine taşan metin: {', '.join(d['uiZone'][:3])}"))
             if not d["lang"] or not d["lang"].lower().startswith("tr"):
                 issues.append(("WARN", "LANG", '<html lang="tr"> eksik'))
             if any(i[0] == "FAIL" for i in issues):

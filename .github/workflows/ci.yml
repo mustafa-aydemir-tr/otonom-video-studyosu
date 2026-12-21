@@ -24,7 +24,7 @@ jobs:
           python-version: ${{ matrix.python-version }}
 
       - name: Syntax check core Python modules
-        run: python -m py_compile araclar/motor/sahne_ureticisi.py araclar/denetim/video_denetle.py araclar/denetim/sahne_denetle.py araclar/sfx/sfx_uret.py araclar/kurulum_kontrol.py
+        run: python -m py_compile araclar/motor/sahne_ureticisi.py araclar/denetim/video_denetle.py araclar/denetim/sahne_denetle.py araclar/sfx/sfx_uret.py araclar/kurulum_kontrol.py .agents/skills/video-style-director/scripts/style_ledger.py .agents/skills/video-style-critic/scripts/style_mirror.py .agents/skills/video-style-critic/scripts/frame_lint.py
 
       - name: Run unit tests
         run: python -m unittest discover -s tests -v

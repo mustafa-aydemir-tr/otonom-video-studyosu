@@ -1,5 +1,24 @@
 # Sürüm Geçmişi (`CHANGELOG.md`)
 
+## v2.3.0 — 2026-12-21 (Görsel Çeşitlilik Kilidi, Malzeme Reçeteleri ve Okunurluk Kapıları)
+### Teknik İyileştirmeler
+* **Zemin Polaritesi, Zemin Rengi ve Font Kilidi (`style_ledger.py`, `design-space.md`, `style-brief.example.json`):**
+  * Yeni `ground_polarity` ekseni (`light-warm`, `light-cool`, `dark-ink`, `saturated-color`, `blueprint-deep`, `monochrome-1bit`) eklendi; son videoyla aynı polariteyi ardışık tekrarlamak `POLARITY_REPEAT` ile engellenir (`--allow-same-polarity` ile gerekçeli istisna).
+  * `distance()` formülü `palette.base` zemin rengi mesafesini ve `display`/`body` font tekrarı cezasını dahil edecek şekilde güçlendirildi; `glass-blur` dokusu `AXES["texture"]` havuzundan tamamen kaldırıldı.
+  * `suggest` çıktısına `banned_last_polarity`, `recommended_ground_polarity` ve `recent_display_fonts`; `add` komutuna `--keyframe` parametresi eklendi.
+* **Koyu/Renkli Zemin Serbestisi & Kutu Yasağı Uyumu (`sahne_denetle.py`, `OGRENILEN_STILLER.md`, `video-style-guard.md`):**
+  * Eski sabit `#F4F6F9` açık zemin dayatması kaldırılarak `style-brief.json` ile uyumlu koyu/renkli editoryal zeminlere izin verildi; yuvarlak köşeli koyu SaaS kutusu yasağı (`#0F172A` / `#1E293B` / `#111827` + `border-radius >= 10px`) aynen korundu.
+  * `OGRENILEN_STILLER.md` kalıcı marka sabitleri (`Brand`/`Navigate`) ve değişken içerik dünyası (`Clarify`) olarak ayrıştırıldı.
+* **Kodlanabilir Malzeme & Hareket Reçeteleri (`references/material-recipes.md`):**
+  * Tek Malzeme Disiplini (video başına tek yüzey/doku dili, sabit `seed`) altında 10 HyperFrames yüzey reçetesi, 6 alternatif hareket mekaniği ve 8 Türkçe glif uyumlu tipografi çifti eklendi.
+* **Yan Yana Mesafe Aynası (`style_mirror.py`):**
+  * Yeni 2 anahtar kareyi geçmiş `keyframe_path` PNG'leriyle veya otomatik palet/tipografi özet karolarıyla (swatch tile) 2 sütunlu `1920px` PNG panoda yan yana karşılaştırır.
+* **Okunurluk, Görev Kapısı & Erişilebilirlik (`frame_lint.py`, `section-grammars.md`, `video-style-critic/SKILL.md`):**
+  * `frame_lint.py`: `WARN HAIRLINE` (`<1.8px` ince SVG çizgi, YouTube sıkıştırma riski) ve `WARN UI_ZONE` (alt oynatıcı/UI bölgesine taşan metin) kontrolleri eklendi.
+  * `section-grammars.md`: `Navigate` / `Clarify` / `Brand` görev kapısı, 4 sn tekrar testi, karmaşık grafikte nefes boşluğu, yalnızca renkle kodlama yasağı, arşiv/portre **Dünya Filtresi** ve 9:16 `Stacked Vertical Split-Screen` eklendi.
+* **Test ve CI (`tests/test_style_system.py`, `.github/workflows/ci.yml`):**
+  * `style_ledger`, `style_mirror` ve `sahne_denetle` koyu zemin/SaaS kutu testleri eklendi; yeni stil betikleri CI `py_compile` adımına dahil edildi.
+
 ## v2.2.0 — 2026-12-19 (Çevrimdışı Motor, 9:16/Zero-Box Uyumu, Test ve CI Sürümü)
 ### Teknik İyileştirmeler
 * **Çevrimdışı GSAP & Tipografi (`araclar/motor/sahne_ureticisi.py`):**

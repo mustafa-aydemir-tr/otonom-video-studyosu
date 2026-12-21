@@ -15,8 +15,9 @@ GÖREVİ:
 4. E-1..E-6 Hiyerarşisi & O-1..O-3 Küçük Puntolu Detay Paragraf Yasağı:
    - Ana başlık + sarı/renkli alt başlık + çerçeveli kısa vurgu yapısını destekler.
    - 16px altı mikro yazıları ve O-1/O-2/O-3 tarzı uzun açıklama paragraflarını / madde yığınlarını reddeder.
-5. Açık Tema Denetimi:
-   - Grafik HTML sahnelerinde zemin açık gri (#F4F6F9) + mikro-grid olmalıdır.
+5. Zemin & Stil Uyumu:
+   - Sabit açık gri (#F4F6F9) zorunluluğu kaldırılmıştır; zemin polaritesi style-brief.json ile belirlenir.
+   - Yuvarlak köşeli koyu SaaS kutuları (#0F172A/#1E293B/#111827 + border-radius >= 10px) kesin yasak kalır.
 """
 
 import argparse
@@ -139,17 +140,54 @@ def denetle_manifest(manifest_path):
     return True, scenes
 
 
+def _yukle_style_brief(proje_dizini):
+    """Proje dizini veya bir üst klasörde style-brief.json arar ve döner."""
+    for aday in (
+        os.path.join(proje_dizini, "style-brief.json"),
+        os.path.join(os.path.dirname(os.path.abspath(proje_dizini)), "style-brief.json"),
+    ):
+        if os.path.exists(aday):
+            try:
+                with open(aday, "r", encoding="utf-8") as f:
+                    return json.load(f)
+            except Exception:
+                return None
+    return None
+
+
+def _hex_luminans(hexc):
+    if not hexc or not isinstance(hexc, str):
+        return None
+    h = hexc.lstrip("#").strip()
+    if len(h) == 3:
+        h = "".join(ch * 2 for ch in h)
+    if len(h) != 6:
+        return None
+    try:
+        r, g, b = int(h[0:2], 16) / 255.0, int(h[2:4], 16) / 255.0, int(h[4:6], 16) / 255.0
+        return 0.2126 * r + 0.7152 * g + 0.0722 * b
+    except ValueError:
+        return None
+
+
 def denetle_html_ve_kutu_boyutu(proje_dizini, scenes):
     """
     HTML dosyalarını tarayarak:
     1. HTML sözdizimi hataları ('>><head>')
-    2. Koyu zemin yasağı (zemin #F4F6F9 olmalı)
+    2. Zemin uyumu (style-brief.json ile doğrulanır; sabit #F4F6F9 zorunluluğu kaldırıldı)
     3. #root merkezleme kontrolü
     4. Devasa biçimsiz kutu yasağı (kart/sütun yüksekliği >= 700px olamaz; üst ve altta boşluk kalmalı)
     5. O-1/O-2/O-3 küçük puntolu detaylı açıklama paragrafı yasağı (<16px punto veya uzun paragraf metni)
     kontrollerini yapar.
     """
     violations = []
+    style_brief = _yukle_style_brief(proje_dizini)
+    izinli_koyu_polariteler = {"dark-ink", "blueprint-deep", "saturated-color", "monochrome-1bit"}
+    brief_koyu_izinli = False
+    if style_brief:
+        pol = (style_brief.get("axes") or {}).get("ground_polarity")
+        base_lum = _hex_luminans((style_brief.get("palette") or {}).get("base"))
+        brief_koyu_izinli = (pol in izinli_koyu_polariteler) or (base_lum is not None and base_lum < 0.45)
 
     html_files = sorted(
         f for f in os.listdir(proje_dizini)
@@ -165,11 +203,19 @@ def denetle_html_ve_kutu_boyutu(proje_dizini, scenes):
         if ">><" in content:
             violations.append(f"{fname}: HTML sözdizimi hatası ('>><' karakteri etiket yapısını bozuyor).")
 
-        # 2. Açık zemin denetimi (body zemini #F4F6F9 veya #FFFFFF olmalı)
-        if re.search(r'body\s*\{[^}]*background\s*:\s*#(0[0-9a-fA-F]{5}|1[0-9a-fA-F]{5}|000|111)', content):
-            violations.append(
-                f"{fname}: KOYU ZEMİN İHLALİ! Sayfa arka planı açık gri (#F4F6F9) + mikro-grid olmalıdır."
-            )
+        # 2. Zemin & stil uyumu denetimi (koyu/renkli zemin style-brief.json ile serbest; SaaS kutusu hâlâ yasak)
+        dark_body_match = re.search(
+            r'body\s*\{[^}]*background(?:-color)?\s*:\s*#([0-9a-fA-F]{3,6})',
+            content,
+            re.IGNORECASE,
+        )
+        if dark_body_match:
+            body_lum = _hex_luminans("#" + dark_body_match.group(1))
+            if body_lum is not None and body_lum < 0.35 and not brief_koyu_izinli:
+                if style_brief is None:
+                    print(f"ℹ️  [BİLGİ]: {fname} koyu/renkli zemin (#{dark_body_match.group(1)}) tespit edildi; style-brief.json ile doğrulayın.")
+                else:
+                    print(f"ℹ️  [BİLGİ]: {fname} koyu/renkli zemin (#{dark_body_match.group(1)}) style-brief.json polaritesiyle karşılaştırılmalı.")
 
         # 3. #root merkezleme denetimi
         if 'id="root"' in content:

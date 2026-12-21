@@ -14,6 +14,7 @@
     ]
   },
   "axes": {
+    "ground_polarity": "light-warm",
     "world_family": "archive-logbook",
     "layout_system": "table-ledger",
     "type_class": "typewriter",
@@ -30,5 +31,7 @@
   "grammar_per_section": {"s1": "", "s2": ""},
   "why_this_content": "stilin bu senaryoya özgü olduğunu gösteren 2-3 cümle, senaryodan alıntıya bağlı",
   "genericity_test": {"would_fit_other_topic": false, "explanation": ""},
+  "material_recipe": "tek-malzeme-adi (references/material-recipes.md)",
+  "keyframe_path": "",
   "forbidden": ["aynı boyutta 3+ kart", "üç adım için eşit kutular", "her başlıkta tek kelimeyi renklendirme"]
 }

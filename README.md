@@ -1,4 +1,4 @@
-# Otonom Video Stüdyosu v2.2
+# Otonom Video Stüdyosu v2.3
 
 > **Metin yazarları, danışmanlar, eğitmenler ve kendi alanının uzmanları için:** Yapay zekâ kodlama ortamlarını (`Google Antigravity`, `Cursor`, `Windsurf`, `Claude Code`, `VS Code`) bir video yönetmeni çalışma alanına dönüştüren; yerel render odaklı, açık kaynaklı yatay (`16:9` YouTube) ve dikey (`9:16` Reels/Shorts) video prodüksiyon sistemi.
 
@@ -12,7 +12,7 @@ Kurgu ve görselleştirme kalitesini teknik doküman okumadan doğrudan görmek 
 
 ---
 
-## Tek Tıkla Ücretsiz İndir (v2.2)
+## Tek Tıkla Ücretsiz İndir (v2.3)
 
 Git veya komut satırıyla uğraşmak istemiyorsanız aşağıdaki doğrudan indirme bağlantılarını kullanabilirsiniz *(üyelik veya bülten aboneliği şartı yoktur)*:
 
@@ -34,6 +34,16 @@ Bu proje klasik bir masaüstü video montaj programı değildir; **metninizi ve 
 * **5 ms Çözünürlüklü Ses Enerjisi Analizi:** `ses_analiz.py` (`Faster-Whisper`) ile çıkarılan kelime zamanlarını `kelime_duzelt.py` aracılığıyla 5 ms çözünürlüklü ses enerjisi analiziyle iyileştirir, animasyonları Türkçe sınır-duyarlı konuşma eşlemesiyle akışa bağlar.
 
 ---
+
+## v2.3 ile Neler Eklendi?
+
+| Alan | v2.2 → v2.3 İyileştirmesi |
+| :--- | :--- |
+| **Polarite, Zemin & Font Kilidi** | `style_ledger.py` içine `ground_polarity` ardışık tekrar kilidi (`POLARITY_REPEAT`), `palette.base` mesafesi, font tekrarı cezası ve `add --keyframe` eklendi; `glass-blur` havuzdan kaldırıldı. |
+| **Koyu/Renkli Zemin Uyumu** | `sahne_denetle.py` içindeki sabit `#F4F6F9` zorunluluğu kaldırıldı; koyu/renkli zeminler `style-brief.json` ile serbest bırakılırken koyu yuvarlak SaaS kutu yasağı korundu. |
+| **Malzeme Reçeteleri** | Tek Malzeme Disipliniyle 10 kodlanabilir HyperFrames yüzey reçetesi, 6 hareket mekaniği ve 8 Türkçe tipografi çifti (`references/material-recipes.md`) eklendi. |
+| **Yan Yana Mesafe Aynası** | `style_mirror.py`, yeni anahtar kareleri geçmiş PNG veya palet/tipografi özet karolarıyla `1920px` panoda yan yana karşılaştırır. |
+| **Okunurluk & Görev Kapıları** | `frame_lint.py` içine `HAIRLINE` ve `UI_ZONE` uyarıları; `section-grammars.md` içine `Navigate/Clarify/Brand`, 9:16 `Stacked Vertical Split-Screen` ve Dünya Filtresi eklendi. |
 
 ## v2.2 ile Neler Sağlamlaştırıldı?
 
@@ -98,7 +108,7 @@ otonom-video-studyosu/
 ├── .agents/
 │   ├── rules/                                 # produksiyon-anayasasi.md & video-style-guard.md
 │   ├── video-style/                           # ledger.json & taste.md
-│   └── skills/                                # 17 beceri paketi (yönlendirme, stil, hareket, kapak)
+│   └── skills/                                # 17 beceri paketi (material-recipes.md, style_mirror.py dahil)
 ├── araclar/
 │   ├── kurulum_kontrol.py                     # Ortam ve bağımlılık doğrulayıcı (doctor)
 │   ├── denetim/                               # kelime_denetle, telaffuz_duzelt, sahne_denetle, video_denetle, kare_denetle, goz
