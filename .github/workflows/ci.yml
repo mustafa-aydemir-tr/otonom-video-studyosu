@@ -16,12 +16,17 @@ jobs:
 
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Set up Python ${{ matrix.python-version }}
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v7
         with:
           python-version: ${{ matrix.python-version }}
+
+      - name: Install lightweight test dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install numpy Pillow
 
       - name: Syntax check core Python modules
         run: python -m py_compile araclar/motor/sahne_ureticisi.py araclar/denetim/video_denetle.py araclar/denetim/sahne_denetle.py araclar/sfx/sfx_uret.py araclar/kurulum_kontrol.py .agents/skills/video-style-director/scripts/style_ledger.py .agents/skills/video-style-critic/scripts/style_mirror.py .agents/skills/video-style-critic/scripts/frame_lint.py
